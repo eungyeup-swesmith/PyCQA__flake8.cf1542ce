@@ -89,7 +89,7 @@ class JobsArgument:
         self.is_auto = False
         self.n_jobs = -1
         if arg == "auto":
-            self.is_auto = True
+            pass
         elif arg.isdigit():
             self.n_jobs = int(arg)
         else:
