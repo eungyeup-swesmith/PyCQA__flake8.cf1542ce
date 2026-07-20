@@ -117,14 +117,6 @@ class Option:
         ):
             short_option_name, long_option_name = _ARG.NO, short_option_name
 
-        # flake8 special type normalization
-        if comma_separated_list or normalize_paths:
-            type = functools.partial(
-                _flake8_normalize,
-                comma_separated_list=comma_separated_list,
-                normalize_paths=normalize_paths,
-            )
-
         self.short_option_name = short_option_name
         self.long_option_name = long_option_name
         self.option_args = [
