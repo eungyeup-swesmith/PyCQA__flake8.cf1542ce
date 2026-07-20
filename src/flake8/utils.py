@@ -106,7 +106,6 @@ def parse_files_to_codes_mapping(  # noqa: C901
             for filename in State.filenames:
                 ret.append((filename, State.codes))
         State.seen_sep = True
-        State.seen_colon = False
         State.filenames = []
         State.codes = []
 
@@ -125,11 +124,9 @@ def parse_files_to_codes_mapping(  # noqa: C901
         # looking for filenames
         elif not State.seen_colon:
             if token.tp == _COLON:
-                State.seen_colon = True
                 State.seen_sep = True
             elif State.seen_sep and token.tp == _FILE:
                 State.filenames.append(token.src)
-                State.seen_sep = False
             else:
                 raise _unexpected_token()
         # looking for codes
