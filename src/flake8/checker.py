@@ -588,7 +588,7 @@ def _try_initialize_processpool(
     try:
         return multiprocessing.Pool(job_count, _mp_init, initargs=(argv,))
     except OSError as err:
-        if err.errno not in SERIAL_RETRY_ERRNOS:
+        if err.errno in SERIAL_RETRY_ERRNOS:
             raise
     except ImportError:
         pass
