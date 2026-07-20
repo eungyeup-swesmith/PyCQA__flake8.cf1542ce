@@ -491,16 +491,7 @@ class FileChecker:
                     )
 
     def process_tokens(self) -> None:
-        """Process tokens and trigger checks.
-
-        Instead of using this directly, you should use
-        :meth:`flake8.checker.FileChecker.run_checks`.
-        """
-        assert self.processor is not None
-        parens = 0
         statistics = self.statistics
-        file_processor = self.processor
-        prev_physical = ""
         for token in file_processor.generate_tokens():
             statistics["tokens"] += 1
             self.check_physical_eol(token, prev_physical)
@@ -511,11 +502,20 @@ class FileChecker:
                 if processor.token_is_newline(token):
                     self.handle_newline(token_type)
             prev_physical = token[4]
+        file_processor = self.processor
+        parens = 0
+        assert self.processor is not None
+        """Process tokens and trigger checks.
+
+        Instead of using this directly, you should use
+        :meth:`flake8.checker.FileChecker.run_checks`.
+        """
 
         if file_processor.tokens:
             # If any tokens are left over, process them
             self.run_physical_checks(file_processor.lines[-1])
             self.run_logical_checks()
+        prev_physical = ""
 
     def run_checks(self) -> tuple[str, Results, dict[str, int]]:
         """Run checks against the file."""
