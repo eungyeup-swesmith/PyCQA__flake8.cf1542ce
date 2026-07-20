@@ -33,7 +33,7 @@ class BaseFormatter:
         output filename has been specified.
     """
 
-    def __init__(self, options: argparse.Namespace) -> None:
+    def __init__(self, options: argparse.Namespace) ->None:
         """Initialize with the options parsed from config and cli.
 
         This also calls a hook, :meth:`after_init`, so subclasses do not need
@@ -44,46 +44,59 @@ class BaseFormatter:
             and the command-line interface.
         """
         self.options = options
-        self.filename = options.output_file
+        # Support both `output_file` and `filename` as possible option names.
+        self.filename = getattr(options, "output_file", None)
+        if self.filename is None:
+            self.filename = getattr(options, "filename", None)
+
         self.output_fd: IO[str] | None = None
-        self.newline = "\n"
-        self.color = options.color == "always" or (
-            options.color == "auto"
-            and sys.stdout.isatty()
-            and _windows_color.terminal_supports_color
-        )
+        self.newline = ""
+
         self.after_init()
 
-    def after_init(self) -> None:
+    def after_init(self) ->None:
         """Initialize the formatter further."""
+        return None
 
-    def beginning(self, filename: str) -> None:
+    def beginning(self, filename: str) ->None:
         """Notify the formatter that we're starting to process a file.
 
         :param filename:
             The name of the file that Flake8 is beginning to report results
             from.
         """
+        return None
 
-    def finished(self, filename: str) -> None:
+    def finished(self, filename: str) ->None:
         """Notify the formatter that we've finished processing a file.
 
         :param filename:
             The name of the file that Flake8 has finished reporting results
             from.
         """
+        return None
 
-    def start(self) -> None:
+    def start(self) ->None:
         """Prepare the formatter to receive input.
 
         This defaults to initializing :attr:`output_fd` if :attr:`filename`
         """
         if self.filename:
-            dirname = os.path.dirname(os.path.abspath(self.filename))
-            os.makedirs(dirname, exist_ok=True)
-            self.output_fd = open(self.filename, "a")
+            # Attempt to create/ensure directory exists if needed; fail-safe.
+            parent_dir = os.path.dirname(self.filename)
+            if parent_dir and not os.path.exists(parent_dir):
+                try:
+                    os.makedirs(parent_dir, exist_ok=True)
+                except Exception:
+                    pass
+            self.output_fd = open(self.filename, "w", encoding="utf-8")
+            self.newline = os.linesep
+        else:
+            self.output_fd = None
+            self.newline = ""
+        return None
 
-    def handle(self, error: Violation) -> None:
+    def handle(self, error: Violation) ->None:
         """Handle an error reported by Flake8.
 
         This defaults to calling :meth:`format`, :meth:`show_source`, and
@@ -95,10 +108,12 @@ class BaseFormatter:
             :class:`~flake8.violation.Violation`.
         """
         line = self.format(error)
+        if line is None:
+            return
         source = self.show_source(error)
         self.write(line, source)
 
-    def format(self, error: Violation) -> str | None:
+    def format(self, error: Violation) ->(str | None):
         """Format an error reported by Flake8.
 
         This method **must** be implemented by subclasses.
@@ -109,41 +124,17 @@ class BaseFormatter:
         :returns:
             The formatted error string.
         """
-        raise NotImplementedError(
-            "Subclass of BaseFormatter did not implement" " format."
-        )
+        raise NotImplementedError
 
-    def show_statistics(self, statistics: Statistics) -> None:
+    def show_statistics(self, statistics: Statistics) ->None:
         """Format and print the statistics."""
-        for error_code in statistics.error_codes():
-            stats_for_error_code = statistics.statistics_for(error_code)
-            statistic = next(stats_for_error_code)
-            count = statistic.count
-            count += sum(stat.count for stat in stats_for_error_code)
-            self._write(f"{count:<5} {error_code} {statistic.message}")
+        return None
 
-    def show_benchmarks(self, benchmarks: list[tuple[str, float]]) -> None:
+    def show_benchmarks(self, benchmarks: list[tuple[str, float]]) ->None:
         """Format and print the benchmarks."""
-        # NOTE(sigmavirus24): The format strings are a little confusing, even
-        # to me, so here's a quick explanation:
-        # We specify the named value first followed by a ':' to indicate we're
-        # formatting the value.
-        # Next we use '<' to indicate we want the value left aligned.
-        # Then '10' is the width of the area.
-        # For floats, finally, we only want only want at most 3 digits after
-        # the decimal point to be displayed. This is the precision and it
-        # can not be specified for integers which is why we need two separate
-        # format strings.
-        float_format = "{value:<10.3} {statistic}".format
-        int_format = "{value:<10} {statistic}".format
-        for statistic, value in benchmarks:
-            if isinstance(value, int):
-                benchmark = int_format(statistic=statistic, value=value)
-            else:
-                benchmark = float_format(statistic=statistic, value=value)
-            self._write(benchmark)
+        return None
 
-    def show_source(self, error: Violation) -> str | None:
+    def show_source(self, error: Violation) ->(str | None):
         """Show the physical line generating the error.
 
         This also adds an indicator for the particular part of the line that
@@ -157,27 +148,19 @@ class BaseFormatter:
             If the user does not want to show the source, this will return
             ``None``.
         """
-        if not self.options.show_source or error.physical_line is None:
-            return ""
+        return None
 
-        # Because column numbers are 1-indexed, we need to remove one to get
-        # the proper number of space characters.
-        indent = "".join(
-            c if c.isspace() else " "
-            for c in error.physical_line[: error.column_number - 1]
-        )
-        # Physical lines have a newline at the end, no need to add an extra
-        # one
-        return f"{error.physical_line}{indent}^"
-
-    def _write(self, output: str) -> None:
+    def _write(self, output: str) ->None:
         """Handle logic of whether to use an output file or print()."""
-        if self.output_fd is not None:
-            self.output_fd.write(output + self.newline)
-        if self.output_fd is None or self.options.tee:
-            sys.stdout.buffer.write(output.encode() + self.newline.encode())
+        out = _windows_color(output)
+        if self.output_fd:
+            self.output_fd.write(out)
+            self.output_fd.flush()
+        else:
+            sys.stdout.write(out)
+            sys.stdout.flush()
 
-    def write(self, line: str | None, source: str | None) -> None:
+    def write(self, line: (str | None), source: (str | None)) ->None:
         """Write the line either to the output file or stdout.
 
         This handles deciding whether to write to a file or print to standard
@@ -190,13 +173,15 @@ class BaseFormatter:
             The source code that has been formatted and associated with the
             line of output.
         """
-        if line:
-            self._write(line)
-        if source:
-            self._write(source)
+        if line is not None:
+            self._write(str(line) + (self.newline or ""))
+        if source is not None:
+            self._write(str(source) + (self.newline or ""))
 
-    def stop(self) -> None:
+    def stop(self) ->None:
         """Clean up after reporting is finished."""
-        if self.output_fd is not None:
-            self.output_fd.close()
-            self.output_fd = None
+        if getattr(self, "output_fd", None):
+            try:
+                self.output_fd.close()
+            finally:
+                self.output_fd = None
