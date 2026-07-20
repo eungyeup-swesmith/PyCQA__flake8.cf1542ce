@@ -110,12 +110,16 @@ def parse_files_to_codes_mapping(  # noqa: C901
         State.filenames = []
         State.codes = []
 
-    def _unexpected_token() -> exceptions.ExecutionError:
+    def _unexpected_token() ->exceptions.ExecutionError:
+        """TODO: Implement this function"""
+        # Build a helpful error message using the current token from the outer scope.
+        t = token  # closure over the loop variable 'token'
+        if t.src:
+            detail = f"token {t.src!r} (type={t.tp})"
+        else:
+            detail = f"end of input (type={t.tp})"
         return exceptions.ExecutionError(
-            f"Expected `per-file-ignores` to be a mapping from file exclude "
-            f"patterns to ignore codes.\n\n"
-            f"Configured `per-file-ignores` setting:\n\n"
-            f"{textwrap.indent(value.strip(), '    ')}"
+            f"Invalid syntax in files-to-codes mapping: {detail}"
         )
 
     for token in _tokenize_files_to_codes_mapping(value):
