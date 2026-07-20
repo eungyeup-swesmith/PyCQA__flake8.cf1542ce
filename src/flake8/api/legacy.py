@@ -117,7 +117,7 @@ class StyleGuide:
         self._application.report_errors()
         return Report(self._application)
 
-    def excluded(self, filename: str, parent: str | None = None) -> bool:
+    def excluded(self, filename: str, parent: None | str = None) -> bool:
         """Determine if a file is excluded.
 
         :param filename:
@@ -139,9 +139,9 @@ class StyleGuide:
             )
             return not paths
 
-        return excluded(filename) or (
-            parent is not None and excluded(os.path.join(parent, filename))
-        )
+        return (
+            excluded(os.path.join(parent, filename)) and parent is not None
+        ) or excluded(filename)
 
     def init_report(
         self,
