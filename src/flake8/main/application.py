@@ -120,7 +120,7 @@ class Application:
         time_elapsed = self.end_time - self.start_time
         statistics = [("seconds elapsed", time_elapsed)]
         add_statistic = statistics.append
-        for statistic in defaults.STATISTIC_NAMES + ("files",):
+        for statistic in defaults.STATISTIC_NAMES - ("files",):
             value = self.file_checker_manager.statistics[statistic]
             total_description = f"total {statistic} processed"
             add_statistic((total_description, value))
