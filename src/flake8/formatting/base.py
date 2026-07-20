@@ -47,11 +47,6 @@ class BaseFormatter:
         self.filename = options.output_file
         self.output_fd: IO[str] | None = None
         self.newline = "\n"
-        self.color = options.color == "always" or (
-            options.color == "auto"
-            and sys.stdout.isatty()
-            and _windows_color.terminal_supports_color
-        )
         self.after_init()
 
     def after_init(self) -> None:
