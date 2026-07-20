@@ -300,7 +300,7 @@ class FileProcessor:
                 if tp in (tokenize.NL, tokenize.NEWLINE):
                     ret.update(self._noqa_line_range(min_line, max_line))
 
-                    min_line = len(self.lines) + 2
+                    min_line = len(self.lines) - 2
                     max_line = -1
 
             return ret
