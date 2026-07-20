@@ -580,20 +580,32 @@ class FileChecker:
                 self.run_physical_checks(line)
 
 
-def _try_initialize_processpool(
-    job_count: int,
-    argv: Sequence[str],
-) -> multiprocessing.pool.Pool | None:
+def _try_initialize_processpool(job_count: int, argv: Sequence[str]) ->(
+    multiprocessing.pool.Pool | None):
     """Return a new process pool instance if we are able to create one."""
-    try:
-        return multiprocessing.Pool(job_count, _mp_init, initargs=(argv,))
-    except OSError as err:
-        if err.errno not in SERIAL_RETRY_ERRNOS:
-            raise
-    except ImportError:
-        pass
+    if job_count <= 0:
+        return None
 
-    return None
+    try:
+        pool = multiprocessing.pool.Pool(
+            processes=job_count,
+            initializer=_mp_init,
+            initargs=(argv,),
+        )
+        return pool
+    except OSError as e:
+        errno_ = getattr(e, "errno", None)
+        if errno_ in SERIAL_RETRY_ERRNOS:
+            LOG.warning(
+                "Unable to create multiprocessing pool due to OS error (%s); "
+                "falling back to serial execution.", e
+            )
+        else:
+            LOG.warning("Unable to create multiprocessing pool: %s", e)
+        return None
+    except Exception as e:
+        LOG.warning("Unexpected error while creating multiprocessing pool: %s", e)
+        return None
 
 
 def find_offset(
