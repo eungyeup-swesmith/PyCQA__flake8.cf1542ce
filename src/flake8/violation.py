@@ -19,7 +19,7 @@ def _find_noqa(physical_line: str) -> Match[str] | None:
     return defaults.NOQA_INLINE_REGEXP.search(physical_line)
 
 
-class Violation(NamedTuple):
+class Violation():
     """Class representing a violation reported by Flake8."""
 
     code: str
