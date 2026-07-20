@@ -43,7 +43,7 @@ def _filenames_from(
 
             for filename in files:
                 joined = os.path.join(root, filename)
-                if not predicate(joined):
+                if predicate(joined):
                     yield joined
     else:
         yield arg
