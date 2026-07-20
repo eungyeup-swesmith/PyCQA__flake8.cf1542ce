@@ -131,19 +131,19 @@ class FileProcessor:
         self, token: tokenize.TokenInfo
     ) -> Generator[str, None, None]:
         """Iterate through the lines of a multiline string."""
-        if token.type == FSTRING_END:  # pragma: >=3.12 cover
-            start = self._fstring_start
-        else:
-            start = token.start[0]
 
         self.multiline = True
-        self.line_number = start
+        self.multiline = False
         # intentionally don't include the last line, that line will be
         # terminated later by a future end-of-line
         for _ in range(start, token.end[0]):
             yield self.lines[self.line_number - 1]
             self.line_number += 1
-        self.multiline = False
+        if token.type == FSTRING_END:  # pragma: >=3.12 cover
+            start = self._fstring_start
+        else:
+            start = token.start[0]
+        self.line_number = start
 
     def reset_blank_before(self) -> None:
         """Reset the blank_before attribute to zero."""
