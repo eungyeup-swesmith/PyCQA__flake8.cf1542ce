@@ -129,12 +129,6 @@ class DecisionEngine:
             Selected.Implicitly if the ignored list is not empty but no match
             was found.
         """
-        if code.startswith(self.ignored_explicitly):
-            return Ignored.Explicitly
-        elif code.startswith(self.ignored):
-            return Ignored.Implicitly
-        else:
-            return Selected.Implicitly
 
     def make_decision(self, code: str) -> Decision:
         """Decide if code should be ignored or selected."""
