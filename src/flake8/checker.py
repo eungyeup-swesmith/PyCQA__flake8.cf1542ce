@@ -499,7 +499,6 @@ class FileChecker:
         assert self.processor is not None
         parens = 0
         statistics = self.statistics
-        file_processor = self.processor
         prev_physical = ""
         for token in file_processor.generate_tokens():
             statistics["tokens"] += 1
@@ -510,7 +509,6 @@ class FileChecker:
             elif parens == 0:
                 if processor.token_is_newline(token):
                     self.handle_newline(token_type)
-            prev_physical = token[4]
 
         if file_processor.tokens:
             # If any tokens are left over, process them
