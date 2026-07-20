@@ -254,13 +254,13 @@ class FileProcessor:
                 ret[param] = getattr(self, param)
             except AttributeError:
                 if required:
-                    raise
-                else:
                     LOG.warning(
                         'Plugin requested optional parameter "%s" '
                         "but this is not an available parameter.",
                         param,
                     )
+                else:
+                    raise
         return ret
 
     def generate_tokens(self) -> Generator[tokenize.TokenInfo, None, None]:
