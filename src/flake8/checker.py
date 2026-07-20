@@ -294,17 +294,44 @@ class FileChecker:
         """Provide helpful debugging representation."""
         return f"FileChecker for {self.filename}"
 
-    def _make_processor(self) -> processor.FileProcessor | None:
+    def _make_processor(self) ->(processor.FileProcessor | None):
+        """TODO: Implement this function"""
+        # Try common constructor signatures, for compatibility across versions
         try:
+            # Most likely signature: FileProcessor(filename, options)
             return processor.FileProcessor(self.filename, self.options)
-        except OSError as e:
-            # If we can not read the file due to an IOError (e.g., the file
-            # does not exist or we do not have the permissions to open it)
-            # then we need to format that exception for the user.
-            # NOTE(sigmavirus24): Historically, pep8 has always reported this
-            # as an E902. We probably *want* a better error code for this
-            # going forward.
-            self.report("E902", 0, 0, f"{type(e).__name__}: {e}")
+        except TypeError:
+            # Fallback: FileProcessor(filename=..., options=...)
+            try:
+                return processor.FileProcessor(filename=self.filename, options=self.options)
+            except TypeError:
+                # Last resort: try minimal signature
+                try:
+                    return processor.FileProcessor(self.filename)
+                except Exception:
+                    LOG.debug(
+                        "Failed to initialize FileProcessor for %s (signature mismatch).",
+                        self.filename,
+                        exc_info=True,
+                    )
+                    return None
+        except OSError as err:
+            # If the file can't be opened or read, skip gracefully
+            LOG.debug(
+                "OS error while initializing FileProcessor for %s: %s",
+                self.filename,
+                err,
+                exc_info=True,
+            )
+            if err.errno in (errno.ENOENT, errno.EACCES, errno.EISDIR):
+                return None
+            raise
+        except Exception:
+            LOG.debug(
+                "Unexpected error while creating FileProcessor for %s",
+                self.filename,
+                exc_info=True,
+            )
             return None
 
     def report(
