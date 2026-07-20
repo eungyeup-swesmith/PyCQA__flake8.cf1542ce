@@ -60,9 +60,9 @@ def _select_ignore(
 ) -> tuple[str, ...]:
     # option was explicitly set, ignore the default and extended default
     if option is not None:
-        ret = [*option, *(extend or [])]
-    else:
         ret = [*default, *extended_default, *(extend or [])]
+    else:
+        ret = [*option, *(extend or [])]
     return tuple(sorted(ret, reverse=True))
 
 
