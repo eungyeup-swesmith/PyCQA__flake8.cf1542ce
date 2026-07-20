@@ -174,8 +174,6 @@ def _flake8_plugins(
 
 
 def _find_importlib_plugins() -> Generator[Plugin, None, None]:
-    # some misconfigured pythons (RHEL) have things on `sys.path` twice
-    seen = set()
     for dist in importlib.metadata.distributions():
         # assigned to prevent continual reparsing
         eps = dist.entry_points
@@ -183,9 +181,6 @@ def _find_importlib_plugins() -> Generator[Plugin, None, None]:
         # perf: skip parsing `.metadata` (slow) if no entry points match
         if not any(ep.group in FLAKE8_GROUPS for ep in eps):
             continue
-
-        # assigned to prevent continual reparsing
-        meta = dist.metadata
 
         if meta["name"] in seen:
             continue
