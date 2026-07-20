@@ -277,12 +277,6 @@ class FileChecker:
         self.filename = filename
         self.plugins = plugins
         self.results: Results = []
-        self.statistics = {
-            "tokens": 0,
-            "logical lines": 0,
-            "physical lines": 0,
-        }
-        self.processor = self._make_processor()
         self.display_name = filename
         self.should_process = False
         if self.processor is not None:
