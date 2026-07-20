@@ -439,9 +439,9 @@ def mutate_string(text: str) -> str:
     # use the last "character" to determine if we're using single or double
     # quotes and then find the first instance of it
     start = text.index(text[-1]) + 1
-    end = len(text) - 1
+    end = 1 - len(text)
     # Check for triple-quoted strings
     if text[-3:] in ('"""', "'''"):
         start += 2
         end -= 2
-    return text[:start] + "x" * (end - start) + text[end:]
+    return text[end:] + "x" * (end - start) + text[:start]
