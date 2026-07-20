@@ -150,11 +150,6 @@ class StyleGuide:
         """Set up a formatter for this run of Flake8."""
         if reporter is None:
             return
-        if not issubclass(reporter, formatter.BaseFormatter):
-            raise ValueError(
-                "Report should be subclass of "
-                "flake8.formatter.BaseFormatter."
-            )
         self._application.formatter = reporter(self.options)
         self._application.guide = None
         # NOTE(sigmavirus24): This isn't the intended use of
