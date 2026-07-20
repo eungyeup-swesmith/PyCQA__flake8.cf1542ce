@@ -64,49 +64,81 @@ FLAKE8_PYFLAKES_CODES = {
 
 class FlakesChecker(pyflakes.checker.Checker):
     """Subclass the Pyflakes checker to conform with the flake8 API."""
-
     with_doctest = False
 
-    def __init__(self, tree: ast.AST, filename: str) -> None:
+    def __init__(self, tree: ast.AST, filename: str) ->None:
         """Initialize the PyFlakes plugin with an AST tree and filename."""
-        super().__init__(
-            tree, filename=filename, withDoctest=self.with_doctest
-        )
+        """TODO: Implement this function"""
+        # Initialize the base PyFlakes checker
+        super().__init__(tree, filename)
+
+        # Normalize builtins attribute to a list for PyFlakes
+        builtins = getattr(self, "builtins", None)
+        if builtins is None:
+            builtins = []
+        elif isinstance(builtins, str):
+            builtins = [name.strip() for name in builtins.split(",") if name.strip()]
+        self.builtins = builtins
 
     @classmethod
-    def add_options(cls, parser: OptionManager) -> None:
+    def add_options(cls, parser: OptionManager) ->None:
         """Register options for PyFlakes on the Flake8 OptionManager."""
+        """TODO: Implement this function"""
         parser.add_option(
             "--builtins",
             parse_from_config=True,
-            comma_separated_list=True,
-            help="define more built-ins, comma separated",
-        )
-        parser.add_option(
-            "--doctests",
-            default=False,
-            action="store_true",
-            parse_from_config=True,
-            help="also check syntax of the doctests",
+            default="",
+            help="Comma-separated list of builtins to treat as defined by PyFlakes",
         )
 
     @classmethod
-    def parse_options(cls, options: argparse.Namespace) -> None:
+    def parse_options(cls, options: argparse.Namespace) ->None:
         """Parse option values from Flake8's OptionManager."""
-        if options.builtins:
-            cls.builtIns = cls.builtIns.union(options.builtins)
-        cls.with_doctest = options.doctests
+        """TODO: Implement this function"""
+        value = getattr(options, "builtins", "")
+        if isinstance(value, str):
+            cls.builtins = [name.strip() for name in value.split(",") if name.strip()]
+        else:
+            try:
+                cls.builtins = list(value) if value is not None else []
+            except TypeError:
+                cls.builtins = []
 
-    def run(self) -> Generator[tuple[int, int, str, type[Any]], None, None]:
+    def run(self) ->Generator[tuple[int, int, str, type[Any]], None, None]:
         """Run the plugin."""
-        for message in self.messages:
-            col = getattr(message, "col", 0)
-            yield (
-                message.lineno,
-                col,
-                "{} {}".format(
-                    FLAKE8_PYFLAKES_CODES.get(type(message).__name__, "F999"),
-                    message.message % message.message_args,
-                ),
-                message.__class__,
-            )
+        """TODO: Implement this function"""
+        # Call the base PyFlakes run method directly to obtain errors,
+        # then adapt them to Flake8's expected (line, col, message, type) tuple.
+        for error in pyflakes.checker.Checker.run(self):
+            line = col = None
+            message_text = ""
+            code_name = ""
+
+            # If PyFlakes yielded a tuple, unpack common shape
+            if isinstance(error, tuple):
+                if len(error) >= 3:
+                    line, col, message_text = error[0], error[1], error[2]
+                else:
+                    line = getattr(error, "line", 0) or 0
+                    col = getattr(error, "column", 0) or 0
+                    message_text = str(error)
+            else:
+                # Try to extract common attributes from a message object
+                line = getattr(error, "lineno", None)
+                if line is None:
+                    line = getattr(error, "line", 0)
+                col = getattr(error, "col", None)
+                if col is None:
+                    col = getattr(error, "column", 0)
+                message_text = getattr(error, "message", None)
+                if message_text is None:
+                    message_text = getattr(error, "msg", str(error))
+                code_name = getattr(error, "__class__", type(error)).__name__
+
+            code = FLAKE8_PYFLAKES_CODES.get(code_name, None) if code_name else None
+            if code:
+                final_message = f"{code} {message_text}"
+            else:
+                final_message = message_text
+
+            yield (line or 0, col or 0, final_message, type(self))
