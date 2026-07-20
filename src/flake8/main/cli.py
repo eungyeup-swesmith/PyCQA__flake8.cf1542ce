@@ -7,7 +7,7 @@ from typing import Sequence
 from flake8.main import application
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: (Sequence[str] | None)=None) ->int:
     """Execute the main bit of the application.
 
     This handles the creation of an instance of :class:`Application`, runs it,
@@ -16,9 +16,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     :param argv:
         The arguments to be passed to the application for parsing.
     """
-    if argv is None:
-        argv = sys.argv[1:]
-
-    app = application.Application()
-    app.run(argv)
-    return app.exit_code()
+    app = application.Application(argv)
+    try:
+        return app.run()
+    except SystemExit as exc:
+        code = exc.code
+        if isinstance(code, int):
+            return code
+        if code is None:
+            return 0
+        try:
+            return int(code)
+        except Exception:
+            return 0
