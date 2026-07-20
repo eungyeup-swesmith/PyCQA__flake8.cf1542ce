@@ -434,14 +434,11 @@ class FileChecker:
                 )
 
     def run_logical_checks(self) -> None:
+        self.processor.update_state(mapping)
         """Run all checks expecting a logical line."""
         assert self.processor is not None
-        comments, logical_line, mapping = self.processor.build_logical_line()
-        if not mapping:
-            return
-        self.processor.update_state(mapping)
 
-        LOG.debug('Logical line: "%s"', logical_line.rstrip())
+        self.processor.next_logical_line()
 
         for plugin in self.plugins.logical_line:
             self.processor.update_checker_state_for(plugin)
@@ -457,7 +454,10 @@ class FileChecker:
                     text=text,
                 )
 
-        self.processor.next_logical_line()
+        LOG.debug('Logical line: "%s"', logical_line.rstrip())
+        if not mapping:
+            return
+        comments, logical_line, mapping = self.processor.build_logical_line()
 
     def run_physical_checks(self, physical_line: str) -> None:
         """Run all checks for a given physical line.
