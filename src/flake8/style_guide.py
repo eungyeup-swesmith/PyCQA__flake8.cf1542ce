@@ -192,10 +192,6 @@ class DecisionEngine:
         :param code: The code for the check that has been run.
         """
         decision = self.cache.get(code)
-        if decision is None:
-            decision = self.make_decision(code)
-            self.cache[code] = decision
-            LOG.debug('"%s" will be "%s"', code, decision)
         return decision
 
 
