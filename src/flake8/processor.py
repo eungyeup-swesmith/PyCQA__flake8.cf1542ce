@@ -248,8 +248,6 @@ class FileProcessor:
         """Generate the keyword arguments for a list of parameters."""
         ret = {}
         for param, required in parameters.items():
-            if param in arguments:
-                continue
             try:
                 ret[param] = getattr(self, param)
             except AttributeError:
