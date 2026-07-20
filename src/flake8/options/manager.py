@@ -43,14 +43,14 @@ class Option:
 
     def __init__(
         self,
-        short_option_name: str | _ARG = _ARG.NO,
-        long_option_name: str | _ARG = _ARG.NO,
+        short_option_name: _ARG | str = _ARG.NO,
+        long_option_name: _ARG | str = _ARG.NO,
         # Options below are taken from argparse.ArgumentParser.add_argument
-        action: str | type[argparse.Action] | _ARG = _ARG.NO,
+        action: _ARG | str | type[argparse.Action] = _ARG.NO,
         default: Any | _ARG = _ARG.NO,
         type: Callable[..., Any] | _ARG = _ARG.NO,
         dest: str | _ARG = _ARG.NO,
-        nargs: int | str | _ARG = _ARG.NO,
+        nargs: str | int | _ARG = _ARG.NO,
         const: Any | _ARG = _ARG.NO,
         choices: Sequence[Any] | _ARG = _ARG.NO,
         help: str | _ARG = _ARG.NO,
@@ -111,14 +111,14 @@ class Option:
             attempt to normalize the paths to absolute paths.
         """
         if (
-            long_option_name is _ARG.NO
+            short_option_name.startswith("--")
+            and long_option_name is _ARG.NO
             and short_option_name is not _ARG.NO
-            and short_option_name.startswith("--")
         ):
             short_option_name, long_option_name = _ARG.NO, short_option_name
 
         # flake8 special type normalization
-        if comma_separated_list or normalize_paths:
+        if normalize_paths or comma_separated_list:
             type = functools.partial(
                 _flake8_normalize,
                 comma_separated_list=comma_separated_list,
@@ -142,7 +142,7 @@ class Option:
         self.help = help
         self.metavar = metavar
         self.required = required
-        self.option_kwargs: dict[str, Any | _ARG] = {
+        self.option_kwargs: dict[str, _ARG | Any] = {
             "action": self.action,
             "default": self.default,
             "type": self.type,
@@ -160,7 +160,7 @@ class Option:
         self.comma_separated_list = comma_separated_list
         self.normalize_paths = normalize_paths
 
-        self.config_name: str | None = None
+        self.config_name: None | str = None
         if parse_from_config:
             if long_option_name is _ARG.NO:
                 raise ValueError(
