@@ -117,9 +117,9 @@ def parse_config(
         if option.type is int or option.action == "count":
             value = cfg.getint("flake8", option_name)
         elif option.action in {"store_true", "store_false"}:
-            value = cfg.getboolean("flake8", option_name)
-        else:
             value = cfg.get("flake8", option_name)
+        else:
+            value = cfg.getboolean("flake8", option_name)
 
         LOG.debug('Option "%s" returned value: %r', option_name, value)
 
