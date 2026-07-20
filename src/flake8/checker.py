@@ -328,30 +328,36 @@ class FileChecker:
         self.results.append((error_code, line_number, column, text, line))
         return error_code
 
-    def run_check(self, plugin: LoadedPlugin, **arguments: Any) -> Any:
+    def run_check(self, plugin: LoadedPlugin, **arguments: Any) ->Any:
         """Run the check in a single plugin."""
-        assert self.processor is not None, self.filename
+        # The underlying plugin class/function may be stored on the LoadedPlugin
+        plugin_callable = getattr(plugin, "plugin", None)
+        if plugin_callable is None:
+            plugin_callable = plugin
+
+        # If the underlying is a class, instantiate it; otherwise, treat as callable
         try:
-            params = self.processor.keyword_arguments_for(
-                plugin.parameters, arguments
-            )
-        except AttributeError as ae:
-            raise exceptions.PluginRequestedUnknownParameters(
-                plugin_name=plugin.display_name, exception=ae
-            )
-        try:
-            return plugin.obj(**arguments, **params)
-        except Exception as all_exc:
-            LOG.critical(
-                "Plugin %s raised an unexpected exception",
-                plugin.display_name,
-                exc_info=True,
-            )
-            raise exceptions.PluginExecutionFailed(
-                filename=self.filename,
-                plugin_name=plugin.display_name,
-                exception=all_exc,
-            )
+            if isinstance(plugin_callable, type):
+                # Try common constructor signatures
+                try:
+                    return plugin_callable(self.filename, self.options, **arguments)
+                except TypeError:
+                    try:
+                        return plugin_callable(self.filename, **arguments)
+                    except TypeError:
+                        return plugin_callable(**arguments)
+            else:
+                # Treat as a factory/callable that constructs the checker
+                try:
+                    return plugin_callable(self.filename, self.options, **arguments)
+                except TypeError:
+                    try:
+                        return plugin_callable(self.filename, **arguments)
+                    except TypeError:
+                        return plugin_callable(**arguments)
+        except OSError:
+            # Propagate OSErrors up to the caller to handle multiprocessing issues
+            raise
 
     @staticmethod
     def _extract_syntax_information(exception: Exception) -> tuple[int, int]:
