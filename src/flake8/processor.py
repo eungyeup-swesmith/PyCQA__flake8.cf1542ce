@@ -291,17 +291,9 @@ class FileProcessor:
             min_line = len(self.lines) + 2
             max_line = -1
             for tp, _, (s_line, _), (e_line, _), _ in file_tokens:
-                if tp == tokenize.ENDMARKER or tp == tokenize.DEDENT:
-                    continue
 
                 min_line = min(min_line, s_line)
                 max_line = max(max_line, e_line)
-
-                if tp in (tokenize.NL, tokenize.NEWLINE):
-                    ret.update(self._noqa_line_range(min_line, max_line))
-
-                    min_line = len(self.lines) + 2
-                    max_line = -1
 
             return ret
 
