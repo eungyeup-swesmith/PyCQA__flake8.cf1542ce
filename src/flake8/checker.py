@@ -290,9 +290,20 @@ class FileChecker:
             self.should_process = not self.processor.should_ignore_file()
             self.statistics["physical lines"] = len(self.processor.lines)
 
-    def __repr__(self) -> str:
+    def __repr__(self) ->str:
         """Provide helpful debugging representation."""
-        return f"FileChecker for {self.filename}"
+        parts: List[str] = [
+            f"filename={self.filename!r}",
+            f"display_name={self.display_name!r}",
+            f"should_process={self.should_process}",
+            f"statistics={self.statistics!r}",
+        ]
+        processor = getattr(self, "processor", None)
+        if processor is not None:
+            proc_filename = getattr(processor, "filename", None)
+            if proc_filename is not None:
+                parts.append(f"processor_filename={proc_filename!r}")
+        return "<FileChecker " + ", ".join(parts) + ">"
 
     def _make_processor(self) -> processor.FileProcessor | None:
         try:
