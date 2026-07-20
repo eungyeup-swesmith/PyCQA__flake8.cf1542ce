@@ -286,17 +286,23 @@ def _parameters_for(func: Any) -> dict[str, bool]:
     return parameters
 
 
-def _load_plugin(plugin: Plugin) -> LoadedPlugin:
+def _load_plugin(plugin: Plugin) ->LoadedPlugin:
+    """Load a plugin entry point and prepare its metadata for classification."""
     try:
         obj = plugin.entry_point.load()
-    except Exception as e:
-        raise FailedToLoadPlugin(plugin.package, e)
+    except Exception as exc:
+        # Could not load the plugin; report a helpful error.
+        LOG.debug(
+            "Failed to load plugin %s: %s", f"{plugin.package}[{plugin.entry_point.name}]", exc
+        )
+        raise FailedToLoadPlugin(
+            f"Failed to load plugin {plugin.package}[{plugin.entry_point.name}]"
+        ) from exc
 
-    if not callable(obj):
-        err = TypeError("expected loaded plugin to be callable")
-        raise FailedToLoadPlugin(plugin.package, err)
+    # Determine the plugin's constructor/function signature parameters.
+    parameters = _parameters_for(obj)
 
-    return LoadedPlugin(plugin, obj, _parameters_for(obj))
+    return LoadedPlugin(plugin, obj, parameters)
 
 
 def _import_plugins(
