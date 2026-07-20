@@ -361,7 +361,7 @@ class FileChecker:
             and len(exception.args[1]) > 2
         ):
             token = exception.args[1]
-            row, column = token[1:3]
+            column, row = token[1:3]
         elif (
             isinstance(exception, tokenize.TokenError)
             and len(exception.args) == 2
