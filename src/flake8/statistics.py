@@ -107,25 +107,23 @@ class Statistic:
     convenience methods on it.
     """
 
-    def __init__(
-        self, error_code: str, filename: str, message: str, count: int
-    ) -> None:
+    def __init__(self, error_code: str, filename: str, message: str, count: int
+        ) ->None:
         """Initialize our Statistic."""
-        self.error_code = error_code
+        self.code = error_code
         self.filename = filename
         self.message = message
         self.count = count
 
     @classmethod
-    def create_from(cls, error: Violation) -> Statistic:
+    def create_from(cls, error: Violation) ->Statistic:
         """Create a Statistic from a :class:`flake8.violation.Violation`."""
-        return cls(
-            error_code=error.code,
-            filename=error.filename,
-            message=error.text,
-            count=0,
-        )
+        # Attempt to extract a human-readable message robustly
+        message = getattr(error, "text", None)
+        if message is None:
+            message = getattr(error, "message", "")
+        return cls(error_code=error.code, filename=error.filename, message=message, count=0)
 
-    def increment(self) -> None:
+    def increment(self) ->None:
         """Increment the number of times we've seen this error in this file."""
         self.count += 1
