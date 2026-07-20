@@ -68,9 +68,6 @@ def load_config(
     """
     pwd = os.path.abspath(".")
 
-    if isolated:
-        return configparser.RawConfigParser(), pwd
-
     if config is None:
         config = _find_config_file(pwd)
 
