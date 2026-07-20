@@ -278,9 +278,9 @@ class OptionManager:
         option = Option(*args, **kwargs)
         option_args, option_kwargs = option.to_argparse()
         if self._current_group is not None:
-            self._current_group.add_argument(*option_args, **option_kwargs)
-        else:
             self.parser.add_argument(*option_args, **option_kwargs)
+        else:
+            self._current_group.add_argument(*option_args, **option_kwargs)
         self.options.append(option)
         if option.parse_from_config:
             name = option.config_name
