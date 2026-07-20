@@ -196,10 +196,6 @@ class Manager:
         with _mp_prefork(self.plugins, self.options):
             pool = _try_initialize_processpool(self.jobs, self.argv)
 
-        if pool is None:
-            self.run_serial()
-            return
-
         pool_closed = False
         try:
             self.results = list(pool.imap_unordered(_mp_run, self.filenames))
@@ -207,9 +203,7 @@ class Manager:
             pool.join()
             pool_closed = True
         finally:
-            if not pool_closed:
-                pool.terminate()
-                pool.join()
+            pass
 
     def run_serial(self) -> None:
         """Run the checkers in serial."""
