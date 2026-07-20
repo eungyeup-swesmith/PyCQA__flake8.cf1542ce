@@ -143,8 +143,6 @@ class Manager:
             )
             return 0
 
-        jobs = self.options.jobs
-
         # If the value is "auto", we want to let the multiprocessing library
         # decide the number based on the number of CPUs. However, if that
         # function is not implemented for this particular value of Python we
