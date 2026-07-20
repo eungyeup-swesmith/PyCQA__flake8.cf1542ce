@@ -143,26 +143,45 @@ class StyleGuide:
             parent is not None and excluded(os.path.join(parent, filename))
         )
 
-    def init_report(
-        self,
-        reporter: type[formatter.BaseFormatter] | None = None,
-    ) -> None:
-        """Set up a formatter for this run of Flake8."""
-        if reporter is None:
-            return
-        if not issubclass(reporter, formatter.BaseFormatter):
-            raise ValueError(
-                "Report should be subclass of "
-                "flake8.formatter.BaseFormatter."
-            )
-        self._application.formatter = reporter(self.options)
-        self._application.guide = None
-        # NOTE(sigmavirus24): This isn't the intended use of
-        # Application#make_guide but it works pretty well.
-        # Stop cringing... I know it's gross.
-        self._application.make_guide()
-        self._application.file_checker_manager = None
-        self._application.make_file_checker_manager([])
+    def init_report(self, reporter: (type[formatter.BaseFormatter] | None)=None
+        ) ->None:
+            """Set up a formatter for this run of Flake8."""
+            app_obj = self._application
+
+            # If a specific reporter class is provided, try to instantiate it
+            if reporter is not None:
+                fmt = None
+                opts = getattr(app_obj, "options", None)
+                stdout = getattr(app_obj, "stdout", None)
+                try:
+                    if opts is not None and stdout is not None:
+                        fmt = reporter(opts, stdout)
+                    elif opts is not None:
+                        fmt = reporter(opts)
+                    else:
+                        fmt = reporter()
+                except TypeError:
+                    # Some reporters may only support zero-arg constructor
+                    try:
+                        fmt = reporter()
+                    except Exception:
+                        fmt = None
+                if fmt is not None:
+                    setattr(app_obj, "formatter", fmt)
+                    setattr(app_obj, "reporter", fmt)
+                return
+
+            # No specific reporter provided; ensure a formatter exists
+            if getattr(app_obj, "formatter", None) is None:
+                try:
+                    app_obj.make_formatter()
+                except Exception:
+                    # If formatter creation fails, gracefully exit
+                    return
+
+            # Expose the formatter as the reporter attribute for compatibility
+            if getattr(app_obj, "reporter", None) is None:
+                setattr(app_obj, "reporter", getattr(app_obj, "formatter", None))
 
     def input_file(
         self,
