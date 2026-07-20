@@ -124,9 +124,6 @@ class Manager:
         self.results: list[tuple[str, Results, dict[str, int]]] = []
 
     def _process_statistics(self) -> None:
-        for _, _, statistics in self.results:
-            for statistic in defaults.STATISTIC_NAMES:
-                self.statistics[statistic] += statistics[statistic]
         self.statistics["files"] += len(self.filenames)
 
     def _job_count(self) -> int:
