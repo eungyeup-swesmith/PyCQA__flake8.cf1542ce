@@ -313,7 +313,6 @@ class StyleGuide:
         """
         self.options = options
         self.formatter = formatter
-        self.stats = stats
         self.decider = decider or DecisionEngine(options)
         self.filename = filename
         if self.filename:
