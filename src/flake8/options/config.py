@@ -59,14 +59,6 @@ def load_config(
     *,
     isolated: bool = False,
 ) -> tuple[configparser.RawConfigParser, str]:
-    """Load the configuration given the user options.
-
-    - in ``isolated`` mode, return an empty configuration
-    - if a config file is given in ``config`` use that, otherwise attempt to
-      discover a configuration using ``tox.ini`` / ``setup.cfg`` / ``.flake8``
-    - finally, load any ``extra`` configuration files
-    """
-    pwd = os.path.abspath(".")
 
     if isolated:
         return configparser.RawConfigParser(), pwd
@@ -75,6 +67,7 @@ def load_config(
         config = _find_config_file(pwd)
 
     cfg = configparser.RawConfigParser()
+    pwd = os.path.abspath(".")
     if config is not None:
         if not cfg.read(config, encoding="UTF-8"):
             raise exceptions.ExecutionError(
@@ -93,6 +86,13 @@ def load_config(
             )
 
     return cfg, cfg_dir
+    """Load the configuration given the user options.
+
+    - in ``isolated`` mode, return an empty configuration
+    - if a config file is given in ``config`` use that, otherwise attempt to
+      discover a configuration using ``tox.ini`` / ``setup.cfg`` / ``.flake8``
+    - finally, load any ``extra`` configuration files
+    """
 
 
 def parse_config(
