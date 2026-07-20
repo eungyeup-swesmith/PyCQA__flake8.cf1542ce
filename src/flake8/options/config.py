@@ -108,9 +108,6 @@ def parse_config(
 
     for option_name in cfg["flake8"]:
         option = option_manager.config_options_dict.get(option_name)
-        if option is None:
-            LOG.debug('Option "%s" is not registered. Ignoring.', option_name)
-            continue
 
         # Use the appropriate method to parse the config value
         value: Any
