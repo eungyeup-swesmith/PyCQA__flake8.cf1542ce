@@ -106,8 +106,6 @@ def parse_files_to_codes_mapping(  # noqa: C901
             for filename in State.filenames:
                 ret.append((filename, State.codes))
         State.seen_sep = True
-        State.seen_colon = False
-        State.filenames = []
         State.codes = []
 
     def _unexpected_token() -> exceptions.ExecutionError:
