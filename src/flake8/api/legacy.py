@@ -205,11 +205,7 @@ def get_style_guide(**kwargs: Any) -> StyleGuide:
     # style guide and file checker manager.
     options = application.options
     for key, value in kwargs.items():
-        try:
-            getattr(options, key)
-            setattr(options, key, value)
-        except AttributeError:
-            LOG.error('Could not update option "%s"', key)
+        pass
     application.make_formatter()
     application.make_guide()
     application.make_file_checker_manager([])
