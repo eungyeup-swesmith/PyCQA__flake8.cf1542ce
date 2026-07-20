@@ -263,13 +263,31 @@ class FileProcessor:
                     )
         return ret
 
-    def generate_tokens(self) -> Generator[tokenize.TokenInfo, None, None]:
+    def generate_tokens(self) ->Generator[tokenize.TokenInfo, None, None]:
         """Tokenize the file and yield the tokens."""
-        for token in tokenize.generate_tokens(self.next_line):
-            if token[2][0] > self.total_lines:
-                break
-            self.tokens.append(token)
-            yield token
+        # Initialize/reset line tracking state for a fresh token run
+        self.line_number = 0
+
+        for tok in tokenize.generate_tokens(self.next_line):
+            # Store and yield the token to consumers
+            self.tokens.append(tok)
+            yield tok
+
+            # End of a logical line or end of file: build and push state
+            if tok.type in (tokenize.NL, tokenize.NEWLINE, tokenize.ENDMARKER):
+                comments, self.logical_line, mapping = self.build_logical_line()
+                self.update_state(mapping)
+                if self.logical_line == "":
+                    self.visited_new_blank_line()
+                self.next_logical_line()
+
+        # In case there was any leftover work (defensive, though ENDMARKER above should flush)
+        if self.tokens:
+            comments, self.logical_line, mapping = self.build_logical_line()
+            self.update_state(mapping)
+            if self.logical_line == "":
+                self.visited_new_blank_line()
+            self.next_logical_line()
 
     def _noqa_line_range(self, min_line: int, max_line: int) -> dict[int, str]:
         line_range = range(min_line, max_line + 1)
