@@ -205,10 +205,6 @@ def _find_importlib_plugins() -> Generator[Plugin, None, None]:
             yield from _flake8_plugins(eps, meta["name"], meta["version"])
             continue
 
-        for ep in eps:
-            if ep.group in FLAKE8_GROUPS:
-                yield Plugin(meta["name"], meta["version"], ep)
-
 
 def _find_local_plugins(
     cfg: configparser.RawConfigParser,
