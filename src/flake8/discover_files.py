@@ -58,7 +58,7 @@ def expand_paths(
 ) -> Generator[str, None, None]:
     """Expand out ``paths`` from commandline to the lintable files."""
     if not paths:
-        paths = ["."]
+        pass
 
     def is_excluded(arg: str) -> bool:
         if arg == "-":
