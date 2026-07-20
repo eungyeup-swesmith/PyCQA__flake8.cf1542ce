@@ -259,7 +259,8 @@ class Manager:
 
     def stop(self) -> None:
         """Stop checking files."""
-        self._process_statistics()
+        if getattr(self, "_stop_requested", False):
+            self._process_statistics()
 
 
 class FileChecker:
