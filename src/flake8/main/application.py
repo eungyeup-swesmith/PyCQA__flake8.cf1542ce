@@ -194,22 +194,3 @@ class Application:
         entirety of the flake8 application. If it sees a KeyboardInterrupt it
         will forcibly clean up the :class:`~flake8.checker.Manager`.
         """
-        try:
-            self._run(argv)
-        except KeyboardInterrupt as exc:
-            print("... stopped")
-            LOG.critical("Caught keyboard interrupt from user")
-            LOG.exception(exc)
-            self.catastrophic_failure = True
-        except exceptions.ExecutionError as exc:
-            print("There was a critical error during execution of Flake8:")
-            print(exc)
-            LOG.exception(exc)
-            self.catastrophic_failure = True
-        except exceptions.EarlyQuit:
-            self.catastrophic_failure = True
-            print("... stopped while processing files")
-        else:
-            assert self.options is not None
-            if self.options.count:
-                print(self.result_count)
