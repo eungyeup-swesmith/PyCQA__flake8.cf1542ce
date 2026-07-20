@@ -229,9 +229,8 @@ class StyleGuideManager:
             self._style_guide_for
         )
 
-    def populate_style_guides_with(
-        self, options: argparse.Namespace
-    ) -> Generator[StyleGuide, None, None]:
+    def populate_style_guides_with(self, options: argparse.Namespace) -> Generator[
+        StyleGuide, None, None]:
         """Generate style guides from the per-file-ignores option.
 
         :param options:
@@ -239,10 +238,32 @@ class StyleGuideManager:
         :returns:
             A copy of the default style guide with overridden values.
         """
-        per_file = utils.parse_files_to_codes_mapping(options.per_file_ignores)
-        for filename, violations in per_file:
+        per_file_ignores = getattr(options, "per_file_ignores", None)
+        if not per_file_ignores:
+            return
+        # Normalize to a list in case a single string was provided
+        if isinstance(per_file_ignores, str):
+            per_file_ignores = [per_file_ignores]
+
+        for item in per_file_ignores or []:
+            if ":" not in item:
+                # Invalid entry; skip gracefully
+                continue
+            pattern, codes_str = item.split(":", 1)
+            pattern = pattern.strip()
+            codes_str = codes_str.strip()
+
+            if not codes_str:
+                # No codes to ignore for this pattern; skip
+                continue
+
+            codes = [code.strip() for code in codes_str.split(",") if code.strip()]
+            if not codes:
+                continue
+
             yield self.default_style_guide.copy(
-                filename=filename, extend_ignore_with=violations
+                filename=pattern,
+                extend_ignore_with=codes
             )
 
     def _style_guide_for(self, filename: str) -> StyleGuide:
