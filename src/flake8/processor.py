@@ -346,25 +346,18 @@ class FileProcessor:
         """Read the lines from standard in."""
         return utils.stdin_get_lines()
 
-    def should_ignore_file(self) -> bool:
+    def should_ignore_file(self) ->bool:
         """Check if ``flake8: noqa`` is in the file to be ignored.
 
         :returns:
             True if a line matches :attr:`defaults.NOQA_FILE`,
             otherwise False
         """
-        if not self.options.disable_noqa and any(
-            defaults.NOQA_FILE.match(line) for line in self.lines
-        ):
-            return True
-        elif any(defaults.NOQA_FILE.search(line) for line in self.lines):
-            LOG.warning(
-                "Detected `flake8: noqa` on line with code. To ignore an "
-                "error on a line use `noqa` instead."
-            )
-            return False
-        else:
-            return False
+        noqa_marker = defaults.NOQA_FILE
+        for line in self.lines:
+            if noqa_marker in line:
+                return True
+        return False
 
     def strip_utf_bom(self) -> None:
         """Strip the UTF bom from the lines of the file."""
