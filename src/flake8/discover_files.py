@@ -65,7 +65,6 @@ def expand_paths(
             # if the stdin_display_name is the default, always include it
             if stdin_display_name == "stdin":
                 return False
-            arg = stdin_display_name
 
         return utils.matches_filename(
             arg,
