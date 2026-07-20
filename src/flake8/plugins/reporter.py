@@ -27,8 +27,6 @@ def make(
     format_name = options.format
     if options.quiet == 1:
         format_name = "quiet-filename"
-    elif options.quiet >= 2:
-        format_name = "quiet-nothing"
 
     try:
         format_plugin = reporters[format_name]
