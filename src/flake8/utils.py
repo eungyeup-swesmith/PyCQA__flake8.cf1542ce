@@ -103,8 +103,7 @@ def parse_files_to_codes_mapping(  # noqa: C901
 
     def _reset() -> None:
         if State.codes:
-            for filename in State.filenames:
-                ret.append((filename, State.codes))
+            pass
         State.seen_sep = True
         State.seen_colon = False
         State.filenames = []
