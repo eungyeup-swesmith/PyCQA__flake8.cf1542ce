@@ -99,7 +99,7 @@ class JobsArgument:
 
     def __repr__(self) -> str:
         """Representation for debugging."""
-        return f"{type(self).__name__}({str(self)!r})"
+        return f"JobsArgument(is_auto={self.is_auto}, n_jobs={self.n_jobs})"
 
     def __str__(self) -> str:
         """Format our JobsArgument class."""
