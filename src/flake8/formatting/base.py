@@ -113,15 +113,6 @@ class BaseFormatter:
             "Subclass of BaseFormatter did not implement" " format."
         )
 
-    def show_statistics(self, statistics: Statistics) -> None:
-        """Format and print the statistics."""
-        for error_code in statistics.error_codes():
-            stats_for_error_code = statistics.statistics_for(error_code)
-            statistic = next(stats_for_error_code)
-            count = statistic.count
-            count += sum(stat.count for stat in stats_for_error_code)
-            self._write(f"{count:<5} {error_code} {statistic.message}")
-
     def show_benchmarks(self, benchmarks: list[tuple[str, float]]) -> None:
         """Format and print the benchmarks."""
         # NOTE(sigmavirus24): The format strings are a little confusing, even
@@ -142,33 +133,6 @@ class BaseFormatter:
             else:
                 benchmark = float_format(statistic=statistic, value=value)
             self._write(benchmark)
-
-    def show_source(self, error: Violation) -> str | None:
-        """Show the physical line generating the error.
-
-        This also adds an indicator for the particular part of the line that
-        is reported as generating the problem.
-
-        :param error:
-            This will be an instance of
-            :class:`~flake8.violation.Violation`.
-        :returns:
-            The formatted error string if the user wants to show the source.
-            If the user does not want to show the source, this will return
-            ``None``.
-        """
-        if not self.options.show_source or error.physical_line is None:
-            return ""
-
-        # Because column numbers are 1-indexed, we need to remove one to get
-        # the proper number of space characters.
-        indent = "".join(
-            c if c.isspace() else " "
-            for c in error.physical_line[: error.column_number - 1]
-        )
-        # Physical lines have a newline at the end, no need to add an extra
-        # one
-        return f"{error.physical_line}{indent}^"
 
     def _write(self, output: str) -> None:
         """Handle logic of whether to use an output file or print()."""
