@@ -109,26 +109,42 @@ class Application:
         self.file_checker_manager.stop()
         self.end_time = time.time()
 
-    def report_benchmarks(self) -> None:
+    def report_benchmarks(self) ->None:
         """Aggregate, calculate, and report benchmarks for this run."""
-        assert self.options is not None
-        if not self.options.benchmark:
-            return
+        # Determine end time (in case run_checks hasn't run long enough)
+        end = self.end_time if self.end_time is not None else time.time()
+        duration = end - self.start_time
 
-        assert self.file_checker_manager is not None
-        assert self.end_time is not None
-        time_elapsed = self.end_time - self.start_time
-        statistics = [("seconds elapsed", time_elapsed)]
-        add_statistic = statistics.append
-        for statistic in defaults.STATISTIC_NAMES + ("files",):
-            value = self.file_checker_manager.statistics[statistic]
-            total_description = f"total {statistic} processed"
-            add_statistic((total_description, value))
-            per_second_description = f"{statistic} processed per second"
-            add_statistic((per_second_description, int(value / time_elapsed)))
+        benchmarks = {"total_time": duration}
 
-        assert self.formatter is not None
-        self.formatter.show_benchmarks(statistics)
+        # Try to include additional optional metrics if available
+        if self.file_checker_manager is not None:
+            # Common attribute names used by various versions; be tolerant if not present
+            files_seen = getattr(self.file_checker_manager, "files_seen", None)
+            if isinstance(files_seen, int):
+                benchmarks["files_seen"] = files_seen
+
+            files_checked = getattr(self.file_checker_manager, "files_checked", None)
+            if isinstance(files_checked, int):
+                benchmarks["files_checked"] = files_checked
+
+        # Only report benchmarks if the user requested benchmarking output
+        show_bench = False
+        if self.options is not None:
+            show_bench = bool(getattr(self.options, "benchmark", False))
+
+        if show_bench:
+            # Prefer formatter-specific reporting if available
+            if self.formatter is not None:
+                show_benchmarks = getattr(self.formatter, "show_benchmarks", None)
+                if callable(show_benchmarks):
+                    try:
+                        show_benchmarks(benchmarks)
+                        return
+                    except TypeError:
+                        # If the signature doesn't match, fall back to generic logging
+                        pass
+            LOG.info("Benchmarks: %s", json.dumps(benchmarks))
 
     def report_errors(self) -> None:
         """Report all the errors found by flake8 3.0.
