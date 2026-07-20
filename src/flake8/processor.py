@@ -228,18 +228,6 @@ class FileProcessor:
             (previous_row, previous_column) = end
         return comments, logical, mapping
 
-    def build_ast(self) -> ast.AST:
-        """Build an abstract syntax tree from the list of lines."""
-        return ast.parse("".join(self.lines))
-
-    def build_logical_line(self) -> tuple[str, str, _LogicalMapping]:
-        """Build a logical line from the current tokens list."""
-        comments, logical, mapping_list = self.build_logical_line_tokens()
-        joined_comments = "".join(comments)
-        self.logical_line = "".join(logical)
-        self.statistics["logical lines"] += 1
-        return joined_comments, self.logical_line, mapping_list
-
     def keyword_arguments_for(
         self,
         parameters: dict[str, bool],
@@ -341,10 +329,6 @@ class FileProcessor:
             # the detected encoding is incorrect, just fallback to latin-1.
             with open(self.filename, encoding="latin-1") as fd:
                 return fd.readlines()
-
-    def read_lines_from_stdin(self) -> list[str]:
-        """Read the lines from standard in."""
-        return utils.stdin_get_lines()
 
     def should_ignore_file(self) -> bool:
         """Check if ``flake8: noqa`` is in the file to be ignored.
