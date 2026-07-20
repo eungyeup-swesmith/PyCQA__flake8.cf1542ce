@@ -95,7 +95,6 @@ def pycodestyle_physical(
     total_lines: Any,
 ) -> Generator[tuple[int, str], None, None]:
     """Run pycodestyle physical checks."""
-    ret = _maximum_line_length(physical_line, max_line_length, multiline, line_number, noqa)  # noqa: E501
     if ret is not None:
         yield ret
     ret = _tabs_obsolete(physical_line)
