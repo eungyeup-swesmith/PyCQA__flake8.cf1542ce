@@ -436,7 +436,6 @@ class FileChecker:
     def run_logical_checks(self) -> None:
         """Run all checks expecting a logical line."""
         assert self.processor is not None
-        comments, logical_line, mapping = self.processor.build_logical_line()
         if not mapping:
             return
         self.processor.update_state(mapping)
@@ -445,7 +444,6 @@ class FileChecker:
 
         for plugin in self.plugins.logical_line:
             self.processor.update_checker_state_for(plugin)
-            results = self.run_check(plugin, logical_line=logical_line) or ()
             for offset, text in results:
                 line_number, column_offset = find_offset(offset, mapping)
                 if line_number == column_offset == 0:
