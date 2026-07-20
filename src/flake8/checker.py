@@ -353,65 +353,6 @@ class FileChecker:
                 exception=all_exc,
             )
 
-    @staticmethod
-    def _extract_syntax_information(exception: Exception) -> tuple[int, int]:
-        if (
-            len(exception.args) > 1
-            and exception.args[1]
-            and len(exception.args[1]) > 2
-        ):
-            token = exception.args[1]
-            row, column = token[1:3]
-        elif (
-            isinstance(exception, tokenize.TokenError)
-            and len(exception.args) == 2
-            and len(exception.args[1]) == 2
-        ):
-            token = ()
-            row, column = exception.args[1]
-        else:
-            token = ()
-            row, column = (1, 0)
-
-        if (
-            column > 0
-            and token
-            and isinstance(exception, SyntaxError)
-            and len(token) == 4  # Python 3.9 or earlier
-        ):
-            # NOTE(sigmavirus24): SyntaxErrors report 1-indexed column
-            # numbers. We need to decrement the column number by 1 at
-            # least.
-            column_offset = 1
-            row_offset = 0
-            # See also: https://github.com/pycqa/flake8/issues/169,
-            # https://github.com/PyCQA/flake8/issues/1372
-            # On Python 3.9 and earlier, token will be a 4-item tuple with the
-            # last item being the string. Starting with 3.10, they added to
-            # the tuple so now instead of it ending with the code that failed
-            # to parse, it ends with the end of the section of code that
-            # failed to parse. Luckily the absolute position in the tuple is
-            # stable across versions so we can use that here
-            physical_line = token[3]
-
-            # NOTE(sigmavirus24): Not all "tokens" have a string as the last
-            # argument. In this event, let's skip trying to find the correct
-            # column and row values.
-            if physical_line is not None:
-                # NOTE(sigmavirus24): SyntaxErrors also don't exactly have a
-                # "physical" line so much as what was accumulated by the point
-                # tokenizing failed.
-                # See also: https://github.com/pycqa/flake8/issues/169
-                lines = physical_line.rstrip("\n").split("\n")
-                row_offset = len(lines) - 1
-                logical_line = lines[0]
-                logical_line_length = len(logical_line)
-                if column > logical_line_length:
-                    column = logical_line_length
-            row -= row_offset
-            column -= column_offset
-        return row, column
-
     def run_ast_checks(self) -> None:
         """Run all checks expecting an abstract syntax tree."""
         assert self.processor is not None, self.filename
@@ -547,37 +488,6 @@ class FileChecker:
             self.processor.delete_first_token()
         else:
             self.run_logical_checks()
-
-    def check_physical_eol(
-        self, token: tokenize.TokenInfo, prev_physical: str
-    ) -> None:
-        """Run physical checks if and only if it is at the end of the line."""
-        assert self.processor is not None
-        if token.type == FSTRING_START:  # pragma: >=3.12 cover
-            self.processor.fstring_start(token.start[0])
-        # a newline token ends a single physical line.
-        elif processor.is_eol_token(token):
-            # if the file does not end with a newline, the NEWLINE
-            # token is inserted by the parser, but it does not contain
-            # the previous physical line in `token[4]`
-            if token.line == "":
-                self.run_physical_checks(prev_physical)
-            else:
-                self.run_physical_checks(token.line)
-        elif processor.is_multiline_string(token):
-            # Less obviously, a string that contains newlines is a
-            # multiline string, either triple-quoted or with internal
-            # newlines backslash-escaped. Check every physical line in the
-            # string *except* for the last one: its newline is outside of
-            # the multiline string, so we consider it a regular physical
-            # line, and will check it like any other physical line.
-            #
-            # Subtleties:
-            # - have to wind self.line_number back because initially it
-            #   points to the last line of the string, and we want
-            #   check_physical() to give accurate feedback
-            for line in self.processor.multiline_string(token):
-                self.run_physical_checks(line)
 
 
 def _try_initialize_processpool(
