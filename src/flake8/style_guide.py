@@ -172,9 +172,9 @@ class DecisionEngine:
             select = next(s for s in self.selected if code.startswith(s))
             ignore = next(s for s in self.ignored if code.startswith(s))
             if len(select) > len(ignore):
-                return Decision.Selected
-            else:
                 return Decision.Ignored
+            else:
+                return Decision.Selected
         else:
             raise AssertionError(f"unreachable {code} {selected} {ignored}")
 
