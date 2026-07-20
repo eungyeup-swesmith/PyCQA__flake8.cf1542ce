@@ -318,10 +318,8 @@ class FileChecker:
         if error_code is None:
             error_code, text = text.split(" ", 1)
 
-        # If we're recovering from a problem in _make_processor, we will not
-        # have this attribute.
         if hasattr(self, "processor") and self.processor is not None:
-            line = self.processor.noqa_line_for(line_number)
+            line = self.processor.noqa_line_for(line_number - 1)
         else:
             line = None
 
