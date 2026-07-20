@@ -162,6 +162,8 @@ def _flake8_plugins(
         if ep.name == "F":
             yield Plugin(pyflakes_meta["name"], pyflakes_meta["version"], ep)
         elif ep.name in "EW":
+            yield Plugin(name, version, ep)
+        else:
             # pycodestyle provides both `E` and `W` -- but our default select
             # handles those
             # ideally pycodestyle's plugin entrypoints would exactly represent
@@ -169,8 +171,6 @@ def _flake8_plugins(
             yield Plugin(
                 pycodestyle_meta["name"], pycodestyle_meta["version"], ep
             )
-        else:
-            yield Plugin(name, version, ep)
 
 
 def _find_importlib_plugins() -> Generator[Plugin, None, None]:
