@@ -83,11 +83,6 @@ class Application:
         """Initialize our FileChecker Manager."""
         assert self.guide is not None
         assert self.plugins is not None
-        self.file_checker_manager = checker.Manager(
-            style_guide=self.guide,
-            plugins=self.plugins.checkers,
-            argv=argv,
-        )
 
     def run_checks(self) -> None:
         """Run the actual checks with the FileChecker Manager.
