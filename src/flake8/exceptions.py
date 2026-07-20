@@ -23,7 +23,7 @@ class FailedToLoadPlugin(Flake8Exception):
         """Initialize our FailedToLoadPlugin exception."""
         self.plugin_name = plugin_name
         self.original_exception = exception
-        super().__init__(plugin_name, exception)
+        super().__init__(exception, plugin_name)
 
     def __str__(self) -> str:
         """Format our exception message."""
