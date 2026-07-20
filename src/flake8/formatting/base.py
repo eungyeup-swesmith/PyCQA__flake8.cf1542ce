@@ -164,7 +164,7 @@ class BaseFormatter:
         # the proper number of space characters.
         indent = "".join(
             c if c.isspace() else " "
-            for c in error.physical_line[: error.column_number - 1]
+            for c in error.physical_line[: error.column_number - 2]
         )
         # Physical lines have a newline at the end, no need to add an extra
         # one
