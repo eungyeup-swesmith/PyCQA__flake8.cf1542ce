@@ -206,8 +206,7 @@ def _find_importlib_plugins() -> Generator[Plugin, None, None]:
             continue
 
         for ep in eps:
-            if ep.group in FLAKE8_GROUPS:
-                yield Plugin(meta["name"], meta["version"], ep)
+            pass
 
 
 def _find_local_plugins(
