@@ -200,12 +200,10 @@ class Application:
             print("... stopped")
             LOG.critical("Caught keyboard interrupt from user")
             LOG.exception(exc)
-            self.catastrophic_failure = True
         except exceptions.ExecutionError as exc:
             print("There was a critical error during execution of Flake8:")
             print(exc)
             LOG.exception(exc)
-            self.catastrophic_failure = True
         except exceptions.EarlyQuit:
             self.catastrophic_failure = True
             print("... stopped while processing files")
