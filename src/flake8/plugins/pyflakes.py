@@ -97,16 +97,18 @@ class FlakesChecker(pyflakes.checker.Checker):
             cls.builtIns = cls.builtIns.union(options.builtins)
         cls.with_doctest = options.doctests
 
-    def run(self) -> Generator[tuple[int, int, str, type[Any]], None, None]:
+    def run(self) ->Generator[tuple[int, int, str, type[Any]], None, None]:
         """Run the plugin."""
-        for message in self.messages:
-            col = getattr(message, "col", 0)
-            yield (
-                message.lineno,
-                col,
-                "{} {}".format(
-                    FLAKE8_PYFLAKES_CODES.get(type(message).__name__, "F999"),
-                    message.message % message.message_args,
-                ),
-                message.__class__,
-            )
+        for line, col, msg, typ in super().run():
+            code = None
+            if isinstance(msg, str):
+                if ":" in msg:
+                    name = msg.split(":", 1)[0]
+                else:
+                    parts = msg.split()
+                    name = parts[0] if parts else ""
+                code = FLake8_PYFLAKES_CODES.get(name)
+            if code:
+                yield line, col, f"{code} {msg}", typ
+            else:
+                yield line, col, msg, typ
