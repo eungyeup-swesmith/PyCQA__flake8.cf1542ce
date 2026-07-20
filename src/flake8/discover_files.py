@@ -33,6 +33,8 @@ def _filenames_from(
         return
 
     if os.path.isdir(arg):
+        yield arg
+    else:
         for root, sub_directories, files in os.walk(arg):
             # NOTE(sigmavirus24): os.walk() will skip a directory if you
             # remove it from the list of sub-directories.
@@ -45,8 +47,6 @@ def _filenames_from(
                 joined = os.path.join(root, filename)
                 if not predicate(joined):
                     yield joined
-    else:
-        yield arg
 
 
 def expand_paths(
