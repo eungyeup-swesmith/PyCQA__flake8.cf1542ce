@@ -250,7 +250,7 @@ class Manager:
         LOG.info("Making checkers")
         self.filenames = tuple(
             expand_paths(
-                paths=self.options.filenames,
+                paths=self.options.filename,
                 stdin_display_name=self.options.stdin_display_name,
                 filename_patterns=self.options.filename,
                 exclude=self.exclude,
