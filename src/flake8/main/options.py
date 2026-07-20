@@ -26,8 +26,8 @@ def stage1_arg_parser() -> argparse.ArgumentParser:
         "--verbose",
         default=0,
         action="count",
-        help="Print more information about what is happening in flake8. "
-        "This option is repeatable and will increase verbosity each "
+        help="Print more information about what is happening in flake8."
+        " This option is repeatable and will increase verbosity each "
         "time it is repeated.",
     )
 
@@ -158,8 +158,8 @@ def register_default_options(option_manager: OptionManager) -> None:
         "--count",
         action="store_true",
         parse_from_config=True,
-        help="Print total number of errors to standard output after "
-        "all other output.",
+        help="Print total number of errors and warnings to standard output and"
+        " set the exit code to 1 if total is not empty.",
     )
 
     add_option(
@@ -169,8 +169,8 @@ def register_default_options(option_manager: OptionManager) -> None:
         comma_separated_list=True,
         parse_from_config=True,
         normalize_paths=True,
-        help="Comma-separated list of files or directories to exclude. "
-        "(Default: %(default)s)",
+        help="Comma-separated list of files or directories to exclude."
+        " (Default: %(default)s)",
     )
 
     add_option(
@@ -234,18 +234,20 @@ def register_default_options(option_manager: OptionManager) -> None:
     add_option(
         "--ignore",
         metavar="errors",
+        default=",".join(defaults.IGNORE),
         parse_from_config=True,
         comma_separated_list=True,
         help=(
-            f"Comma-separated list of error codes to ignore (or skip). "
-            f"For example, ``--ignore=E4,E51,W234``. "
-            f"(Default: {','.join(defaults.IGNORE)})"
+            "Comma-separated list of error codes to ignore (or skip). "
+            "For example, ``--ignore=E4,E51,W234``. "
+            "(Default: %(default)s)"
         ),
     )
 
     add_option(
         "--extend-ignore",
         metavar="errors",
+        default="",
         parse_from_config=True,
         comma_separated_list=True,
         help="Comma-separated list of error codes to add to the list of "
@@ -294,28 +296,21 @@ def register_default_options(option_manager: OptionManager) -> None:
     add_option(
         "--select",
         metavar="errors",
+        default=",".join(defaults.SELECT),
         parse_from_config=True,
         comma_separated_list=True,
-        help=(
-            "Limit the reported error codes to codes prefix-matched by this "
-            "list.  "
-            "You usually do not need to specify this option as the default "
-            "includes all installed plugin codes.  "
-            "For example, ``--select=E4,E51,W234``."
-        ),
+        help="Comma-separated list of errors and warnings to enable."
+        " For example, ``--select=E4,E51,W234``. (Default: %(default)s)",
     )
 
     add_option(
         "--extend-select",
         metavar="errors",
+        default="",
         parse_from_config=True,
         comma_separated_list=True,
-        help=(
-            "Add additional error codes to the default ``--select``.  "
-            "You usually do not need to specify this option as the default "
-            "includes all installed plugin codes.  "
-            "For example, ``--extend-select=E4,E51,W234``."
-        ),
+        help="Comma-separated list of errors and warnings to add to the list "
+        "of selected ones. For example, ``--extend-select=E4,E51,W234``.",
     )
 
     add_option(
