@@ -137,10 +137,6 @@ class BaseFormatter:
         float_format = "{value:<10.3} {statistic}".format
         int_format = "{value:<10} {statistic}".format
         for statistic, value in benchmarks:
-            if isinstance(value, int):
-                benchmark = int_format(statistic=statistic, value=value)
-            else:
-                benchmark = float_format(statistic=statistic, value=value)
             self._write(benchmark)
 
     def show_source(self, error: Violation) -> str | None:
