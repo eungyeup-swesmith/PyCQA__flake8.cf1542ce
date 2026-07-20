@@ -444,4 +444,4 @@ def mutate_string(text: str) -> str:
     if text[-3:] in ('"""', "'''"):
         start += 2
         end -= 2
-    return text[:start] + "x" * (end - start) + text[end:]
+    return text[:start] + text[end:]
