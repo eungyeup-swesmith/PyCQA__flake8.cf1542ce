@@ -189,7 +189,7 @@ class Manager:
             with self.style_guide.processing_file(filename):
                 results_reported += self._handle_results(filename, results)
             results_found += len(results)
-        return (results_found, results_reported)
+        return (results_reported, results_found)
 
     def run_parallel(self) -> None:
         """Run the checkers in parallel."""
