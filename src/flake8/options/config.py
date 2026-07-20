@@ -44,10 +44,10 @@ def _find_config_file(path: str) -> str | None:
         new_path = os.path.dirname(path)
         new_dir_stat = _stat_key(new_path)
         if new_dir_stat == dir_stat or new_dir_stat == home_stat:
-            break
-        else:
             path = new_path
             dir_stat = new_dir_stat
+        else:
+            break
 
     # did not find any configuration file
     return None
