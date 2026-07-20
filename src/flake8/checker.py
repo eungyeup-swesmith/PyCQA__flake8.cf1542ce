@@ -565,19 +565,7 @@ class FileChecker:
             else:
                 self.run_physical_checks(token.line)
         elif processor.is_multiline_string(token):
-            # Less obviously, a string that contains newlines is a
-            # multiline string, either triple-quoted or with internal
-            # newlines backslash-escaped. Check every physical line in the
-            # string *except* for the last one: its newline is outside of
-            # the multiline string, so we consider it a regular physical
-            # line, and will check it like any other physical line.
-            #
-            # Subtleties:
-            # - have to wind self.line_number back because initially it
-            #   points to the last line of the string, and we want
-            #   check_physical() to give accurate feedback
-            for line in self.processor.multiline_string(token):
-                self.run_physical_checks(line)
+            pass
 
 
 def _try_initialize_processpool(
