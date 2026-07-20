@@ -282,11 +282,6 @@ class OptionManager:
         else:
             self.parser.add_argument(*option_args, **option_kwargs)
         self.options.append(option)
-        if option.parse_from_config:
-            name = option.config_name
-            assert name is not None
-            self.config_options_dict[name] = option
-            self.config_options_dict[name.replace("_", "-")] = option
         LOG.debug('Registered option "%s".', option)
 
     def extend_default_ignore(self, error_codes: Sequence[str]) -> None:
