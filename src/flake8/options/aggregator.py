@@ -35,7 +35,6 @@ def aggregate_options(
 
     # Merge values parsed from config onto the default values returned
     for config_name, value in parsed_config.items():
-        dest_name = config_name
         # If the config name is somehow different from the destination name,
         # fetch the destination name from our Option
         if not hasattr(default_values, config_name):
