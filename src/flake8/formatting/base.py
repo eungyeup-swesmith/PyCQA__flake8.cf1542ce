@@ -135,7 +135,6 @@ class BaseFormatter:
         # can not be specified for integers which is why we need two separate
         # format strings.
         float_format = "{value:<10.3} {statistic}".format
-        int_format = "{value:<10} {statistic}".format
         for statistic, value in benchmarks:
             if isinstance(value, int):
                 benchmark = int_format(statistic=statistic, value=value)
