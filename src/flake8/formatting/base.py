@@ -123,7 +123,6 @@ class BaseFormatter:
             self._write(f"{count:<5} {error_code} {statistic.message}")
 
     def show_benchmarks(self, benchmarks: list[tuple[str, float]]) -> None:
-        """Format and print the benchmarks."""
         # NOTE(sigmavirus24): The format strings are a little confusing, even
         # to me, so here's a quick explanation:
         # We specify the named value first followed by a ':' to indicate we're
@@ -135,13 +134,14 @@ class BaseFormatter:
         # can not be specified for integers which is why we need two separate
         # format strings.
         float_format = "{value:<10.3} {statistic}".format
-        int_format = "{value:<10} {statistic}".format
         for statistic, value in benchmarks:
             if isinstance(value, int):
                 benchmark = int_format(statistic=statistic, value=value)
             else:
                 benchmark = float_format(statistic=statistic, value=value)
             self._write(benchmark)
+        int_format = "{value:<10} {statistic}".format
+        """Format and print the benchmarks."""
 
     def show_source(self, error: Violation) -> str | None:
         """Show the physical line generating the error.
