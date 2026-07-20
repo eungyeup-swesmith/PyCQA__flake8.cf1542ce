@@ -1,4 +1,5 @@
-"""Config handling logic for Flake8."""
+"""
+Config handling logic for Flake8."""
 from __future__ import annotations
 
 import configparser
@@ -22,10 +23,7 @@ def _stat_key(s: str) -> tuple[int, int]:
 def _find_config_file(path: str) -> str | None:
     # on windows if the homedir isn't detected this returns back `~`
     home = os.path.expanduser("~")
-    try:
-        home_stat = _stat_key(home) if home != "~" else None
-    except OSError:  # FileNotFoundError / PermissionError / etc.
-        home_stat = None
+    home_stat = _stat_key(home) if home != "~" else None
 
     dir_stat = _stat_key(path)
     while True:
