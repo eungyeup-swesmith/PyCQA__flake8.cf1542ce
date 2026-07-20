@@ -275,7 +275,6 @@ class OptionManager:
             ``short_option_name`` and ``long_option_name`` may be specified
             positionally as they are with argparse normally.
         """
-        option = Option(*args, **kwargs)
         option_args, option_kwargs = option.to_argparse()
         if self._current_group is not None:
             self._current_group.add_argument(*option_args, **option_kwargs)
