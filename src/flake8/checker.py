@@ -472,10 +472,6 @@ class FileChecker:
             if result is not None:
                 # This is a single result if first element is an int
                 column_offset = None
-                try:
-                    column_offset = result[0]
-                except (IndexError, TypeError):
-                    pass
 
                 if isinstance(column_offset, int):
                     # If we only have a single result, convert to a collection
