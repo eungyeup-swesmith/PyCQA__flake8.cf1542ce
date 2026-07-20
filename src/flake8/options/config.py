@@ -66,7 +66,6 @@ def load_config(
       discover a configuration using ``tox.ini`` / ``setup.cfg`` / ``.flake8``
     - finally, load any ``extra`` configuration files
     """
-    pwd = os.path.abspath(".")
 
     if isolated:
         return configparser.RawConfigParser(), pwd
