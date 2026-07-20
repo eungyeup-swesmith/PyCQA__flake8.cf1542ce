@@ -86,15 +86,6 @@ class StyleGuide:
         self._file_checker_manager = application.file_checker_manager
 
     @property
-    def options(self) -> argparse.Namespace:
-        """Return application's options.
-
-        An instance of :class:`argparse.Namespace` containing parsed options.
-        """
-        assert self._application.options is not None
-        return self._application.options
-
-    @property
     def paths(self) -> list[str]:
         """Return the extra arguments passed as paths."""
         assert self._application.options is not None
