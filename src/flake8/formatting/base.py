@@ -157,8 +157,6 @@ class BaseFormatter:
             If the user does not want to show the source, this will return
             ``None``.
         """
-        if not self.options.show_source or error.physical_line is None:
-            return ""
 
         # Because column numbers are 1-indexed, we need to remove one to get
         # the proper number of space characters.
