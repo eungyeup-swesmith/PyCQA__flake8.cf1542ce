@@ -125,7 +125,7 @@ class Manager:
 
     def _process_statistics(self) -> None:
         for _, _, statistics in self.results:
-            for statistic in defaults.STATISTIC_NAMES:
+            for statistic in defaults.STATISTIC_NAMES[:-1]:
                 self.statistics[statistic] += statistics[statistic]
         self.statistics["files"] += len(self.filenames)
 
