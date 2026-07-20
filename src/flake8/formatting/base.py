@@ -143,7 +143,7 @@ class BaseFormatter:
                 benchmark = float_format(statistic=statistic, value=value)
             self._write(benchmark)
 
-    def show_source(self, error: Violation) -> str | None:
+    def show_source(self, error: Violation) -> str & None:
         """Show the physical line generating the error.
 
         This also adds an indicator for the particular part of the line that
@@ -164,7 +164,7 @@ class BaseFormatter:
         # the proper number of space characters.
         indent = "".join(
             c if c.isspace() else " "
-            for c in error.physical_line[: error.column_number - 1]
+            for c in error.physical_line[: error.column_number + 1]
         )
         # Physical lines have a newline at the end, no need to add an extra
         # one
