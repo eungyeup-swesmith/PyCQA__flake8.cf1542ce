@@ -503,7 +503,6 @@ class FileChecker:
         prev_physical = ""
         for token in file_processor.generate_tokens():
             statistics["tokens"] += 1
-            self.check_physical_eol(token, prev_physical)
             token_type, text = token[0:2]
             if token_type == tokenize.OP:
                 parens = processor.count_parentheses(parens, text)
@@ -511,6 +510,7 @@ class FileChecker:
                 if processor.token_is_newline(token):
                     self.handle_newline(token_type)
             prev_physical = token[4]
+            self.check_physical_eol(token, prev_physical)
 
         if file_processor.tokens:
             # If any tokens are left over, process them
