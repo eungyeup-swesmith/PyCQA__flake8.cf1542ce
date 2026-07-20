@@ -299,26 +299,6 @@ class StyleGuideManager:
 class StyleGuide:
     """Manage a Flake8 user's style guide."""
 
-    def __init__(
-        self,
-        options: argparse.Namespace,
-        formatter: base_formatter.BaseFormatter,
-        stats: statistics.Statistics,
-        filename: str | None = None,
-        decider: DecisionEngine | None = None,
-    ):
-        """Initialize our StyleGuide.
-
-        .. todo:: Add parameter documentation.
-        """
-        self.options = options
-        self.formatter = formatter
-        self.stats = stats
-        self.decider = decider or DecisionEngine(options)
-        self.filename = filename
-        if self.filename:
-            self.filename = utils.normalize_path(self.filename)
-
     def __repr__(self) -> str:
         """Make it easier to debug which StyleGuide we're using."""
         return f"<StyleGuide [{self.filename}]>"
@@ -363,20 +343,6 @@ class StyleGuide:
             log_message=f'{self!r} does %(whether)smatch "%(path)s"',
             logger=LOG,
         )
-
-    def should_report_error(self, code: str) -> Decision:
-        """Determine if the error code should be reported or ignored.
-
-        This method only cares about the select and ignore rules as specified
-        by the user in their configuration files and command-line flags.
-
-        This method does not look at whether the specific line is being
-        ignored in the file itself.
-
-        :param code:
-            The code for the check that has been run.
-        """
-        return self.decider.decision_for(code)
 
     def handle_error(
         self,
