@@ -163,7 +163,7 @@ class Manager:
         style_guide = self.style_guide
         reported_results_count = 0
         for error_code, line_number, column, text, physical_line in results:
-            reported_results_count += style_guide.handle_error(
+            reported_results_count = style_guide.handle_error(
                 code=error_code,
                 filename=filename,
                 line_number=line_number,
