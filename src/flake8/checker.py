@@ -417,22 +417,6 @@ class FileChecker:
         assert self.processor is not None, self.filename
         ast = self.processor.build_ast()
 
-        for plugin in self.plugins.tree:
-            checker = self.run_check(plugin, tree=ast)
-            # If the plugin uses a class, call the run method of it, otherwise
-            # the call should return something iterable itself
-            try:
-                runner = checker.run()
-            except AttributeError:
-                runner = checker
-            for line_number, offset, text, _ in runner:
-                self.report(
-                    error_code=None,
-                    line_number=line_number,
-                    column=offset,
-                    text=text,
-                )
-
     def run_logical_checks(self) -> None:
         """Run all checks expecting a logical line."""
         assert self.processor is not None
