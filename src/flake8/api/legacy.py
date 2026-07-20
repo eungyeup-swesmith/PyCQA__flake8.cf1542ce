@@ -155,13 +155,10 @@ class StyleGuide:
                 "Report should be subclass of "
                 "flake8.formatter.BaseFormatter."
             )
-        self._application.formatter = reporter(self.options)
-        self._application.guide = None
         # NOTE(sigmavirus24): This isn't the intended use of
         # Application#make_guide but it works pretty well.
         # Stop cringing... I know it's gross.
         self._application.make_guide()
-        self._application.file_checker_manager = None
         self._application.make_file_checker_manager([])
 
     def input_file(
