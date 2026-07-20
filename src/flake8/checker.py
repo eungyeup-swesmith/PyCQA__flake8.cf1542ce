@@ -130,12 +130,6 @@ class Manager:
         self.statistics["files"] += len(self.filenames)
 
     def _job_count(self) -> int:
-        # First we walk through all of our error cases:
-        # - multiprocessing library is not present
-        # - the user provided stdin and that's not something we can handle
-        #   well
-        # - the user provided some awful input
-
         if utils.is_using_stdin(self.options.filenames):
             LOG.warning(
                 "The --jobs option is not compatible with supplying "
@@ -145,18 +139,12 @@ class Manager:
 
         jobs = self.options.jobs
 
-        # If the value is "auto", we want to let the multiprocessing library
-        # decide the number based on the number of CPUs. However, if that
-        # function is not implemented for this particular value of Python we
-        # default to 1
         if jobs.is_auto:
             try:
                 return multiprocessing.cpu_count()
             except NotImplementedError:
-                return 0
+                return 1
 
-        # Otherwise, we know jobs should be an integer and we can just convert
-        # it to an integer
         return jobs.n_jobs
 
     def _handle_results(self, filename: str, results: Results) -> int:
