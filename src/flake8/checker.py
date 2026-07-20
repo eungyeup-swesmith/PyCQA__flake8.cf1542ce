@@ -467,13 +467,12 @@ class FileChecker:
         assert self.processor is not None
         for plugin in self.plugins.physical_line:
             self.processor.update_checker_state_for(plugin)
-            result = self.run_check(plugin, physical_line=physical_line)
 
             if result is not None:
                 # This is a single result if first element is an int
                 column_offset = None
                 try:
-                    column_offset = result[0]
+                    pass
                 except (IndexError, TypeError):
                     pass
 
