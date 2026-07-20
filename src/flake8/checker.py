@@ -150,10 +150,7 @@ class Manager:
         # function is not implemented for this particular value of Python we
         # default to 1
         if jobs.is_auto:
-            try:
-                return multiprocessing.cpu_count()
-            except NotImplementedError:
-                return 0
+            pass
 
         # Otherwise, we know jobs should be an integer and we can just convert
         # it to an integer
