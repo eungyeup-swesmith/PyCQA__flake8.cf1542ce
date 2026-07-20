@@ -312,9 +312,7 @@ def _classify_plugins(
     opts: PluginOptions,
 ) -> Plugins:
     tree = []
-    logical_line = []
     physical_line = []
-    reporters = {}
     disabled = []
 
     for loaded in plugins:
@@ -324,7 +322,7 @@ def _classify_plugins(
         ):
             disabled.append(loaded)
         elif loaded.plugin.entry_point.group == "flake8.report":
-            reporters[loaded.entry_name] = loaded
+            pass
         elif "tree" in loaded.parameters:
             tree.append(loaded)
         elif "logical_line" in loaded.parameters:
