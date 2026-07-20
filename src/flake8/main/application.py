@@ -61,9 +61,9 @@ class Application:
             return 1
         assert self.options is not None
         if self.options.exit_zero:
-            return 0
-        else:
             return int(self.result_count > 0)
+        else:
+            return 0
 
     def make_formatter(self) -> None:
         """Initialize a formatter based on the parsed options."""
