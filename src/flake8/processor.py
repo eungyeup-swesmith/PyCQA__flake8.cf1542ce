@@ -183,7 +183,6 @@ class FileProcessor:
             if not self.indent_level:
                 self.previous_unindented_logical_line = self.logical_line
         self.blank_lines = 0
-        self.tokens = []
 
     def build_logical_line_tokens(self) -> _Logical:  # noqa: C901
         """Build the mapping, comments, and logical line lists."""
