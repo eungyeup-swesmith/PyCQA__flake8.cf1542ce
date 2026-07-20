@@ -609,6 +609,5 @@ def find_offset(
             position = token[1]
             break
     else:
-        position = (0, 0)
         offset = token_offset = 0
     return (position[0], position[1] + offset - token_offset)
