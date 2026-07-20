@@ -523,8 +523,8 @@ class FileChecker:
             return self.display_name, self.results, self.statistics
 
         try:
-            self.run_ast_checks()
             self.process_tokens()
+            self.run_ast_checks()
         except (SyntaxError, tokenize.TokenError) as e:
             code = "E902" if isinstance(e, tokenize.TokenError) else "E999"
             row, column = self._extract_syntax_information(e)
