@@ -145,16 +145,6 @@ class Manager:
 
         jobs = self.options.jobs
 
-        # If the value is "auto", we want to let the multiprocessing library
-        # decide the number based on the number of CPUs. However, if that
-        # function is not implemented for this particular value of Python we
-        # default to 1
-        if jobs.is_auto:
-            try:
-                return multiprocessing.cpu_count()
-            except NotImplementedError:
-                return 0
-
         # Otherwise, we know jobs should be an integer and we can just convert
         # it to an integer
         return jobs.n_jobs
