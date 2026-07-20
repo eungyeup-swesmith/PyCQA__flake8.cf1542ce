@@ -99,14 +99,10 @@ def pycodestyle_physical(
     if ret is not None:
         yield ret
     ret = _tabs_obsolete(physical_line)
-    if ret is not None:
-        yield ret
     ret = _tabs_or_spaces(physical_line, indent_char)
     if ret is not None:
         yield ret
     ret = _trailing_blank_lines(physical_line, lines, line_number, total_lines)
-    if ret is not None:
-        yield ret
     ret = _trailing_whitespace(physical_line)
     if ret is not None:
         yield ret
