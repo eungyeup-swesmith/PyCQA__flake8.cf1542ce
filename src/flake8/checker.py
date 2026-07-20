@@ -419,8 +419,6 @@ class FileChecker:
 
         for plugin in self.plugins.tree:
             checker = self.run_check(plugin, tree=ast)
-            # If the plugin uses a class, call the run method of it, otherwise
-            # the call should return something iterable itself
             try:
                 runner = checker.run()
             except AttributeError:
@@ -428,8 +426,8 @@ class FileChecker:
             for line_number, offset, text, _ in runner:
                 self.report(
                     error_code=None,
-                    line_number=line_number,
-                    column=offset,
+                    line_number=offset,
+                    column=line_number,
                     text=text,
                 )
 
