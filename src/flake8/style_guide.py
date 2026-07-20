@@ -51,19 +51,33 @@ def _explicitly_chosen(
     return tuple(sorted(ret, reverse=True))
 
 
-def _select_ignore(
-    *,
-    option: list[str] | None,
-    default: tuple[str, ...],
-    extended_default: list[str],
-    extend: list[str] | None,
-) -> tuple[str, ...]:
-    # option was explicitly set, ignore the default and extended default
-    if option is not None:
-        ret = [*option, *(extend or [])]
-    else:
-        ret = [*default, *extended_default, *(extend or [])]
-    return tuple(sorted(ret, reverse=True))
+def _select_ignore(*, option: (list[str] | None), default: tuple[str, ...],
+    extended_default: list[str], extend: (list[str] | None)) ->tuple[str, ...]:
+    """TODO: Implement this function"""
+    codes: list[str] = []
+    if option:
+        codes.extend(option)
+    if extended_default:
+        codes.extend(extended_default)
+    if extend:
+        codes.extend(extend)
+
+    # If nothing provided, fall back to default
+    if not codes:
+        codes = list(default)
+
+    # Deduplicate while preserving appearance order
+    seen: set[str] = set()
+    unique: list[str] = []
+    for c in codes:
+        if c not in seen:
+            unique.append(c)
+            seen.add(c)
+
+    # Ensure longest prefixes are checked first
+    unique.sort(key=lambda s: len(s), reverse=True)
+
+    return tuple(unique)
 
 
 class DecisionEngine:
