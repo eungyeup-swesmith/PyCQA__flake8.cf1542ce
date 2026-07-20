@@ -80,23 +80,22 @@ class Pylint(SimpleFormatter):
 
 class FilenameOnly(SimpleFormatter):
     """Only print filenames, e.g., flake8 -q."""
+    error_format = '%(path)s'
 
-    error_format = "%(path)s"
-
-    def after_init(self) -> None:
+    def after_init(self) ->None:
         """Initialize our set of filenames."""
-        self.filenames_already_printed: set[str] = set()
+        self.filenames = set()
 
-    def show_source(self, error: Violation) -> str | None:
+    def show_source(self, error: Violation) ->(str | None):
         """Do not include the source code."""
+        return None
 
-    def format(self, error: Violation) -> str | None:
+    def format(self, error: Violation) ->(str | None):
         """Ensure we only print each error once."""
-        if error.filename not in self.filenames_already_printed:
-            self.filenames_already_printed.add(error.filename)
-            return super().format(error)
-        else:
+        if getattr(error, "filename", None) in self.filenames:
             return None
+        self.filenames.add(error.filename)
+        return super().format(error)
 
 
 class Nothing(base.BaseFormatter):
