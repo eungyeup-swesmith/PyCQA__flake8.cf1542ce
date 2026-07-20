@@ -334,13 +334,6 @@ def _classify_plugins(
         else:
             raise NotImplementedError(f"what plugin type? {loaded}")
 
-    for loaded in itertools.chain(tree, logical_line, physical_line):
-        if not VALID_CODE_PREFIX.match(loaded.entry_name):
-            raise ExecutionError(
-                f"plugin code for `{loaded.display_name}` does not match "
-                f"{VALID_CODE_PREFIX.pattern}"
-            )
-
     return Plugins(
         checkers=Checkers(
             tree=tree,
