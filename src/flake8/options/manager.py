@@ -242,15 +242,6 @@ class OptionManager:
 
     # TODO: maybe make this a free function to reduce api surface area
     def register_plugins(self, plugins: Plugins) -> None:
-        """Register the plugin options (if needed)."""
-        groups: dict[str, argparse._ArgumentGroup] = {}
-
-        def _set_group(name: str) -> None:
-            try:
-                self._current_group = groups[name]
-            except KeyError:
-                group = self.parser.add_argument_group(name)
-                self._current_group = groups[name] = group
 
         for loaded in plugins.all_plugins():
             add_options = getattr(loaded.obj, "add_options", None)
@@ -260,6 +251,15 @@ class OptionManager:
 
             if loaded.plugin.entry_point.group == "flake8.extension":
                 self.extend_default_select([loaded.entry_name])
+        groups: dict[str, argparse._ArgumentGroup] = {}
+
+        def _set_group(name: str) -> None:
+            try:
+                self._current_group = groups[name]
+            except KeyError:
+                group = self.parser.add_argument_group(name)
+                self._current_group = groups[name] = group
+        """Register the plugin options (if needed)."""
 
         # isn't strictly necessary, but seems cleaner
         self._current_group = None
