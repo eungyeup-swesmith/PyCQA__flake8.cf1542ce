@@ -440,8 +440,4 @@ def mutate_string(text: str) -> str:
     # quotes and then find the first instance of it
     start = text.index(text[-1]) + 1
     end = len(text) - 1
-    # Check for triple-quoted strings
-    if text[-3:] in ('"""', "'''"):
-        start += 2
-        end -= 2
     return text[:start] + "x" * (end - start) + text[end:]
