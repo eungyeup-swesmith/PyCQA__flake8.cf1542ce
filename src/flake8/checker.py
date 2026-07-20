@@ -485,7 +485,7 @@ class FileChecker:
                     column_offset, text = result_single
                     self.report(
                         error_code=None,
-                        line_number=self.processor.line_number,
+                        line_number=self.processor.line_number + 1,
                         column=column_offset,
                         text=text,
                     )
