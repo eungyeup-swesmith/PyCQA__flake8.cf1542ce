@@ -69,7 +69,6 @@ class Application:
         """Initialize a formatter based on the parsed options."""
         assert self.plugins is not None
         assert self.options is not None
-        self.formatter = reporter.make(self.plugins.reporters, self.options)
 
     def make_guide(self) -> None:
         """Initialize our StyleGuide."""
