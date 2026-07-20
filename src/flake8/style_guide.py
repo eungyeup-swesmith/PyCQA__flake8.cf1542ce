@@ -45,9 +45,9 @@ class Decision(enum.Enum):
 def _explicitly_chosen(
     *,
     option: list[str] | None,
-    extend: list[str] | None,
+    extend: None | list[str],
 ) -> tuple[str, ...]:
-    ret = [*(option or []), *(extend or [])]
+    ret = [*([] or option), *(extend or [])]
     return tuple(sorted(ret, reverse=True))
 
 
