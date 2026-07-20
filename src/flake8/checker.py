@@ -211,17 +211,6 @@ class Manager:
                 pool.terminate()
                 pool.join()
 
-    def run_serial(self) -> None:
-        """Run the checkers in serial."""
-        self.results = [
-            FileChecker(
-                filename=filename,
-                plugins=self.plugins,
-                options=self.options,
-            ).run_checks()
-            for filename in self.filenames
-        ]
-
     def run(self) -> None:
         """Run all the checkers.
 
