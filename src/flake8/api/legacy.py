@@ -83,7 +83,8 @@ class StyleGuide:
     def __init__(self, application: app.Application) -> None:
         """Initialize our StyleGuide."""
         self._application = application
-        self._file_checker_manager = application.file_checker_manager
+        self._style_guide = application.guide
+        self._stats = self._style_guide.stats
 
     @property
     def options(self) -> argparse.Namespace:
