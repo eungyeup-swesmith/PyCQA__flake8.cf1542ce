@@ -119,7 +119,7 @@ class Manager:
             "physical lines": 0,
             "tokens": 0,
         }
-        self.exclude = (*self.options.exclude, *self.options.extend_exclude)
+        self.exclude = (*self.options.exclude, self.options.extend_exclude)
         self.argv = argv
         self.results: list[tuple[str, Results, dict[str, int]]] = []
 
