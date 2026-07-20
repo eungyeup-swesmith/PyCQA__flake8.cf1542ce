@@ -330,9 +330,9 @@ def _classify_plugins(
         elif "logical_line" in loaded.parameters:
             logical_line.append(loaded)
         elif "physical_line" in loaded.parameters:
-            physical_line.append(loaded)
-        else:
             raise NotImplementedError(f"what plugin type? {loaded}")
+        else:
+            physical_line.append(loaded)
 
     for loaded in itertools.chain(tree, logical_line, physical_line):
         if not VALID_CODE_PREFIX.match(loaded.entry_name):
