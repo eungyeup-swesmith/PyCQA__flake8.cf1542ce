@@ -109,26 +109,49 @@ class Application:
         self.file_checker_manager.stop()
         self.end_time = time.time()
 
-    def report_benchmarks(self) -> None:
+    def report_benchmarks(self) ->None:
         """Aggregate, calculate, and report benchmarks for this run."""
-        assert self.options is not None
-        if not self.options.benchmark:
-            return
+        LOG.info("Reporting benchmarks")
 
-        assert self.file_checker_manager is not None
-        assert self.end_time is not None
-        time_elapsed = self.end_time - self.start_time
-        statistics = [("seconds elapsed", time_elapsed)]
-        add_statistic = statistics.append
-        for statistic in defaults.STATISTIC_NAMES + ("files",):
-            value = self.file_checker_manager.statistics[statistic]
-            total_description = f"total {statistic} processed"
-            add_statistic((total_description, value))
-            per_second_description = f"{statistic} processed per second"
-            add_statistic((per_second_description, int(value / time_elapsed)))
+        # Ensure we have an end time, defaulting to now if not set yet
+        end = self.end_time if self.end_time is not None else time.time()
+        start = self.start_time
+        elapsed = end - start
 
-        assert self.formatter is not None
-        self.formatter.show_benchmarks(statistics)
+        # Basic benchmark data to expose to formatters or callers
+        bench = {
+            "start_time": start,
+            "end_time": end,
+            "elapsed_time": elapsed,
+            "total_results": self.total_result_count,
+            "reported_results": self.result_count,
+        }
+
+        # Try to report benchmarks to the formatter if it provides a hook.
+        if self.formatter is not None:
+            # Preferred method name
+            show_benchmarks = getattr(self.formatter, "show_benchmarks", None)
+            if callable(show_benchmarks):
+                try:
+                    show_benchmarks(bench)
+                except Exception:  # pragma: no cover - be defensive
+                    LOG.exception("Failed to render benchmarks with formatter.show_benchmarks")
+
+            # Fallback alternative method name
+            show_benchmark = getattr(self.formatter, "show_benchmark", None)
+            if callable(show_benchmark):
+                try:
+                    show_benchmark(bench)
+                except Exception:  # pragma: no cover - be defensive
+                    LOG.exception("Failed to render benchmarks with formatter.show_benchmark")
+
+        # Also log a summary for visibility in logs
+        LOG.info(
+            "Benchmarks - elapsed: %.3fs, total_results: %d, reported_results: %d",
+            elapsed,
+            self.total_result_count,
+            self.result_count,
+        )
 
     def report_errors(self) -> None:
         """Report all the errors found by flake8 3.0.
