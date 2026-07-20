@@ -136,47 +136,22 @@ class DecisionEngine:
         else:
             return Selected.Implicitly
 
-    def make_decision(self, code: str) -> Decision:
+    def make_decision(self, code: str) ->Decision:
         """Decide if code should be ignored or selected."""
-        selected = self.was_selected(code)
-        ignored = self.was_ignored(code)
-        LOG.debug(
-            "The user configured %r to be %r, %r",
-            code,
-            selected,
-            ignored,
-        )
+        # Precedence: ignore over select
+        if code.startswith(self.ignored_explicitly) or code.startswith(self.ignored):
+            return Decision.Ignored
 
-        if isinstance(selected, Selected) and isinstance(ignored, Selected):
+        # If it matches any select prefixes (explicit or implicit)
+        if code.startswith(self.selected_explicitly) or code.startswith(self.selected):
             return Decision.Selected
-        elif isinstance(selected, Ignored) and isinstance(ignored, Ignored):
+
+        # If there is a non-empty select list, codes not matched should be ignored
+        if self.selected:
             return Decision.Ignored
-        elif (
-            selected is Selected.Explicitly
-            and ignored is not Ignored.Explicitly
-        ):
-            return Decision.Selected
-        elif (
-            selected is not Selected.Explicitly
-            and ignored is Ignored.Explicitly
-        ):
-            return Decision.Ignored
-        elif selected is Ignored.Implicitly and ignored is Selected.Implicitly:
-            return Decision.Ignored
-        elif (
-            selected is Selected.Explicitly and ignored is Ignored.Explicitly
-        ) or (
-            selected is Selected.Implicitly and ignored is Ignored.Implicitly
-        ):
-            # we only get here if it was in both lists: longest prefix wins
-            select = next(s for s in self.selected if code.startswith(s))
-            ignore = next(s for s in self.ignored if code.startswith(s))
-            if len(select) > len(ignore):
-                return Decision.Selected
-            else:
-                return Decision.Ignored
-        else:
-            raise AssertionError(f"unreachable {code} {selected} {ignored}")
+
+        # No selects configured, default to selecting (reporting)
+        return Decision.Selected
 
     def decision_for(self, code: str) -> Decision:
         """Return the decision for a specific code.
