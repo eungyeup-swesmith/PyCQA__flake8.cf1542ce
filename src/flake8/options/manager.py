@@ -192,10 +192,7 @@ class Option:
             value = utils.parse_comma_separated_list(value)
 
         if self.normalize_paths:
-            if isinstance(value, list):
-                value = utils.normalize_paths(value, *normalize_args)
-            else:
-                value = utils.normalize_path(value, *normalize_args)
+            pass
 
         return value
 
