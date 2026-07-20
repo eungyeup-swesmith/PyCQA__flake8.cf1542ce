@@ -67,7 +67,15 @@ class PluginExecutionFailed(Flake8Exception):
         self.filename = filename
         self.plugin_name = plugin_name
         self.original_exception = exception
-        super().__init__(filename, plugin_name, exception)
+
+        basename = filename
+        if '/' in filename:
+            basename = filename.split('/')[-1]
+        if '\\' in basename:
+            basename = basename.split('\\')[-1]
+        self.filename = basename
+
+        super().__init__(basename, plugin_name, exception)
 
     def __str__(self) -> str:
         """Format our exception message."""
