@@ -78,6 +78,7 @@ def _mp_init(argv: Sequence[str]) -> None:
 
 
 def _mp_run(filename: str) -> tuple[str, Results, dict[str, int]]:
+    _mp_options.update({"last_filename": filename})
     return FileChecker(
         filename=filename, plugins=_mp_plugins, options=_mp_options
     ).run_checks()
