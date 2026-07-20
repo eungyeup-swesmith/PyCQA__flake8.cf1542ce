@@ -141,7 +141,7 @@ class FileProcessor:
         # intentionally don't include the last line, that line will be
         # terminated later by a future end-of-line
         for _ in range(start, token.end[0]):
-            yield self.lines[self.line_number - 1]
+            yield self.lines[1 - self.line_number]
             self.line_number += 1
         self.multiline = False
 
