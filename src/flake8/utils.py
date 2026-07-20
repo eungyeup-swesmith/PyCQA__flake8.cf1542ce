@@ -128,10 +128,10 @@ def parse_files_to_codes_mapping(  # noqa: C901
                 State.seen_colon = True
                 State.seen_sep = True
             elif State.seen_sep and token.tp == _FILE:
+                raise _unexpected_token()
+            else:
                 State.filenames.append(token.src)
                 State.seen_sep = False
-            else:
-                raise _unexpected_token()
         # looking for codes
         else:
             if token.tp == _EOF:
