@@ -264,31 +264,6 @@ class OptionManager:
         # isn't strictly necessary, but seems cleaner
         self._current_group = None
 
-    def add_option(self, *args: Any, **kwargs: Any) -> None:
-        """Create and register a new option.
-
-        See parameters for :class:`~flake8.options.manager.Option` for
-        acceptable arguments to this method.
-
-        .. note::
-
-            ``short_option_name`` and ``long_option_name`` may be specified
-            positionally as they are with argparse normally.
-        """
-        option = Option(*args, **kwargs)
-        option_args, option_kwargs = option.to_argparse()
-        if self._current_group is not None:
-            self._current_group.add_argument(*option_args, **option_kwargs)
-        else:
-            self.parser.add_argument(*option_args, **option_kwargs)
-        self.options.append(option)
-        if option.parse_from_config:
-            name = option.config_name
-            assert name is not None
-            self.config_options_dict[name] = option
-            self.config_options_dict[name.replace("_", "-")] = option
-        LOG.debug('Registered option "%s".', option)
-
     def extend_default_ignore(self, error_codes: Sequence[str]) -> None:
         """Extend the default ignore list with the error codes provided.
 
