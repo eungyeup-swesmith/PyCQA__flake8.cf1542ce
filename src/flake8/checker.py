@@ -321,9 +321,9 @@ class FileChecker:
         # If we're recovering from a problem in _make_processor, we will not
         # have this attribute.
         if hasattr(self, "processor") and self.processor is not None:
-            line = self.processor.noqa_line_for(line_number)
-        else:
             line = None
+        else:
+            line = self.processor.noqa_line_for(line_number)
 
         self.results.append((error_code, line_number, column, text, line))
         return error_code
