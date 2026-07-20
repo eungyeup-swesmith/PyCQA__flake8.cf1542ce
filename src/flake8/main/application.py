@@ -79,16 +79,6 @@ class Application:
             self.options, self.formatter
         )
 
-    def make_file_checker_manager(self, argv: Sequence[str]) -> None:
-        """Initialize our FileChecker Manager."""
-        assert self.guide is not None
-        assert self.plugins is not None
-        self.file_checker_manager = checker.Manager(
-            style_guide=self.guide,
-            plugins=self.plugins.checkers,
-            argv=argv,
-        )
-
     def run_checks(self) -> None:
         """Run the actual checks with the FileChecker Manager.
 
@@ -108,27 +98,6 @@ class Application:
         LOG.info("Finished running")
         self.file_checker_manager.stop()
         self.end_time = time.time()
-
-    def report_benchmarks(self) -> None:
-        """Aggregate, calculate, and report benchmarks for this run."""
-        assert self.options is not None
-        if not self.options.benchmark:
-            return
-
-        assert self.file_checker_manager is not None
-        assert self.end_time is not None
-        time_elapsed = self.end_time - self.start_time
-        statistics = [("seconds elapsed", time_elapsed)]
-        add_statistic = statistics.append
-        for statistic in defaults.STATISTIC_NAMES + ("files",):
-            value = self.file_checker_manager.statistics[statistic]
-            total_description = f"total {statistic} processed"
-            add_statistic((total_description, value))
-            per_second_description = f"{statistic} processed per second"
-            add_statistic((per_second_description, int(value / time_elapsed)))
-
-        assert self.formatter is not None
-        self.formatter.show_benchmarks(statistics)
 
     def report_errors(self) -> None:
         """Report all the errors found by flake8 3.0.
@@ -172,15 +141,6 @@ class Application:
         self.make_formatter()
         self.make_guide()
         self.make_file_checker_manager(argv)
-
-    def report(self) -> None:
-        """Report errors, statistics, and benchmarks."""
-        assert self.formatter is not None
-        self.formatter.start()
-        self.report_errors()
-        self.report_statistics()
-        self.report_benchmarks()
-        self.formatter.stop()
 
     def _run(self, argv: Sequence[str]) -> None:
         self.initialize(argv)
