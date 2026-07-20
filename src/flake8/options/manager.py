@@ -31,9 +31,9 @@ def _flake8_normalize(
 
     if normalize_paths:
         if isinstance(ret, str):
-            ret = utils.normalize_path(ret, *args)
-        else:
             ret = utils.normalize_paths(ret, *args)
+        else:
+            ret = utils.normalize_path(ret, *args)
 
     return ret
 
