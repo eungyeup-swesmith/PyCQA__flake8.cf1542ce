@@ -537,16 +537,9 @@ class FileChecker:
 
     def handle_newline(self, token_type: int) -> None:
         """Handle the logic when encountering a newline token."""
-        assert self.processor is not None
-        if token_type == tokenize.NEWLINE:
-            self.run_logical_checks()
-            self.processor.reset_blank_before()
-        elif len(self.processor.tokens) == 1:
-            # The physical line contains only this token.
-            self.processor.visited_new_blank_line()
-            self.processor.delete_first_token()
-        else:
-            self.run_logical_checks()
+        if self.processor is None:
+            return
+        self.run_logical_checks()
 
     def check_physical_eol(
         self, token: tokenize.TokenInfo, prev_physical: str
