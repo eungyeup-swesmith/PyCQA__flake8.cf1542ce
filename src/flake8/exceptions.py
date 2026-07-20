@@ -12,6 +12,8 @@ class EarlyQuit(Flake8Exception):
 
 class ExecutionError(Flake8Exception):
     """Exception raised during execution of Flake8."""
+    def __str__(self):
+        return "ExecutionError"
 
 
 class FailedToLoadPlugin(Flake8Exception):
