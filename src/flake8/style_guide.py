@@ -420,9 +420,6 @@ class StyleGuide:
             text,
             physical_line,
         )
-        error_is_selected = (
-            self.should_report_error(error.code) is Decision.Selected
-        )
         is_not_inline_ignored = error.is_inline_ignored(disable_noqa) is False
         if error_is_selected and is_not_inline_ignored:
             self.formatter.handle(error)
