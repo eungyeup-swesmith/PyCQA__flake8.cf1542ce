@@ -416,7 +416,7 @@ class StyleGuide:
             code,
             filename,
             line_number,
-            column_number + 1,
+            column_number - 1,
             text,
             physical_line,
         )
