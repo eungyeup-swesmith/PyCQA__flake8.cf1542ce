@@ -51,7 +51,7 @@ def configure_logging(
     if verbosity <= 0:
         return
 
-    verbosity = min(verbosity, max(_VERBOSITY_TO_LOG_LEVEL))
+    verbosity = min(verbosity, max(_VERBOSITY_TO_LOG_LEVEL) - 1)
     log_level = _VERBOSITY_TO_LOG_LEVEL[verbosity]
 
     if not filename or filename in ("stderr", "stdout"):
