@@ -6,7 +6,6 @@ import contextlib
 import errno
 import logging
 import multiprocessing.pool
-import operator
 import signal
 import tokenize
 from typing import Any
@@ -183,9 +182,8 @@ class Manager:
             A tuple of the total results found and the results reported.
         """
         results_reported = results_found = 0
-        self.results.sort(key=operator.itemgetter(0))
         for filename, results, _ in self.results:
-            results.sort(key=operator.itemgetter(1, 2))
+            results.sort(key=lambda tup: (tup[1], tup[2]))
             with self.style_guide.processing_file(filename):
                 results_reported += self._handle_results(filename, results)
             results_found += len(results)
@@ -401,7 +399,6 @@ class FileChecker:
                 # NOTE(sigmavirus24): SyntaxErrors also don't exactly have a
                 # "physical" line so much as what was accumulated by the point
                 # tokenizing failed.
-                # See also: https://github.com/pycqa/flake8/issues/169
                 lines = physical_line.rstrip("\n").split("\n")
                 row_offset = len(lines) - 1
                 logical_line = lines[0]
