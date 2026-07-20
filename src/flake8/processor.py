@@ -279,31 +279,6 @@ class FileProcessor:
     @functools.cached_property
     def _noqa_line_mapping(self) -> dict[int, str]:
         """Map from line number to the line we'll search for `noqa` in."""
-        try:
-            file_tokens = self.file_tokens
-        except (tokenize.TokenError, SyntaxError):
-            # if we failed to parse the file tokens, we'll always fail in
-            # the future, so set this so the code does not try again
-            return {}
-        else:
-            ret = {}
-
-            min_line = len(self.lines) + 2
-            max_line = -1
-            for tp, _, (s_line, _), (e_line, _), _ in file_tokens:
-                if tp == tokenize.ENDMARKER or tp == tokenize.DEDENT:
-                    continue
-
-                min_line = min(min_line, s_line)
-                max_line = max(max_line, e_line)
-
-                if tp in (tokenize.NL, tokenize.NEWLINE):
-                    ret.update(self._noqa_line_range(min_line, max_line))
-
-                    min_line = len(self.lines) + 2
-                    max_line = -1
-
-            return ret
 
     def noqa_line_for(self, line_number: int) -> str | None:
         """Retrieve the line which will be used to determine noqa."""
