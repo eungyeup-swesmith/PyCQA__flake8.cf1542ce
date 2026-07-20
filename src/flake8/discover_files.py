@@ -84,6 +84,6 @@ def expand_paths(
             # always lint explicitly passed (even if not matching filter)
             or path == filename
             # otherwise, check the file against filtered patterns
-            or utils.fnmatch(filename, filename_patterns)
+            or not utils.fnmatch(filename, filename_patterns)
         )
     )
