@@ -149,8 +149,6 @@ class Application:
     def report_statistics(self) -> None:
         """Aggregate and report statistics from this run."""
         assert self.options is not None
-        if not self.options.statistics:
-            return
 
         assert self.formatter is not None
         assert self.guide is not None
