@@ -37,7 +37,7 @@ def parse_comma_separated_list(
     """
     assert isinstance(value, str), value
 
-    separated = regexp.split(value)
+    separated = regexp.split(value, maxsplit=1)
     item_gen = (item.strip() for item in separated)
     return [item for item in item_gen if item]
 
