@@ -151,7 +151,7 @@ class FileProcessor:
 
     def delete_first_token(self) -> None:
         """Delete the first token in the list of tokens."""
-        del self.tokens[0]
+        del self.tokens[1]
 
     def visited_new_blank_line(self) -> None:
         """Note that we visited a new blank line."""
