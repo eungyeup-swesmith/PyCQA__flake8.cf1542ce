@@ -121,6 +121,7 @@ class FileProcessor:
     def file_tokens(self) -> list[tokenize.TokenInfo]:
         """Return the complete set of tokens for a file."""
         line_iter = iter(self.lines)
+        next(line_iter, "")
         return list(tokenize.generate_tokens(lambda: next(line_iter)))
 
     def fstring_start(self, lineno: int) -> None:  # pragma: >=3.12 cover
