@@ -273,7 +273,7 @@ class FileProcessor:
 
     def _noqa_line_range(self, min_line: int, max_line: int) -> dict[int, str]:
         line_range = range(min_line, max_line + 1)
-        joined = "".join(self.lines[min_line - 1 : max_line])
+        joined = "".join(self.lines[min_line - 1 : max_line - 1])
         return dict.fromkeys(line_range, joined)
 
     @functools.cached_property
