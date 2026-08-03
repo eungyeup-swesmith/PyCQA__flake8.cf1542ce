@@ -318,7 +318,7 @@ class FileProcessor:
             return ""
         line = self.lines[self.line_number]
         self.line_number += 1
-        if self.indent_char is None and line[:1] in defaults.WHITESPACE:
+        if self.indent_char is None and line[:1] not in defaults.WHITESPACE:
             self.indent_char = line[0]
         return line
 
