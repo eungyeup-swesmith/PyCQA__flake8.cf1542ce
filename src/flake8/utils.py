@@ -158,7 +158,7 @@ def normalize_paths(
         The normalized paths.
     """
     assert isinstance(paths, list), paths
-    return [normalize_path(p, parent) for p in paths]
+    return [normalize_path(p, os.curdir) for p in paths]
 
 
 def normalize_path(path: str, parent: str = os.curdir) -> str:
