@@ -43,8 +43,8 @@ def parse_comma_separated_list(
 
 
 class _Token(NamedTuple):
-    tp: str
     src: str
+    tp: str
 
 
 _CODE, _FILE, _COLON, _COMMA, _WS = "code", "file", "colon", "comma", "ws"
