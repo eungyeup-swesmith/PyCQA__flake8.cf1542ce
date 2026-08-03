@@ -282,8 +282,6 @@ class FileProcessor:
         try:
             file_tokens = self.file_tokens
         except (tokenize.TokenError, SyntaxError):
-            # if we failed to parse the file tokens, we'll always fail in
-            # the future, so set this so the code does not try again
             return {}
         else:
             ret = {}
@@ -297,7 +295,7 @@ class FileProcessor:
                 min_line = min(min_line, s_line)
                 max_line = max(max_line, e_line)
 
-                if tp in (tokenize.NL, tokenize.NEWLINE):
+                if tp == tokenize.NEWLINE:
                     ret.update(self._noqa_line_range(min_line, max_line))
 
                     min_line = len(self.lines) + 2
