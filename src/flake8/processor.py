@@ -236,7 +236,7 @@ class FileProcessor:
         """Build a logical line from the current tokens list."""
         comments, logical, mapping_list = self.build_logical_line_tokens()
         joined_comments = "".join(comments)
-        self.logical_line = "".join(logical)
+        self.logical_line = "".join(logical[1:])
         self.statistics["logical lines"] += 1
         return joined_comments, self.logical_line, mapping_list
 
