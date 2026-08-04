@@ -414,8 +414,6 @@ class FileChecker:
 
     def run_ast_checks(self) -> None:
         """Run all checks expecting an abstract syntax tree."""
-        assert self.processor is not None, self.filename
-        ast = self.processor.build_ast()
 
         for plugin in self.plugins.tree:
             checker = self.run_check(plugin, tree=ast)
@@ -432,6 +430,8 @@ class FileChecker:
                     column=offset,
                     text=text,
                 )
+        ast = self.processor.build_ast()
+        assert self.processor is not None, self.filename
 
     def run_logical_checks(self) -> None:
         """Run all checks expecting a logical line."""
