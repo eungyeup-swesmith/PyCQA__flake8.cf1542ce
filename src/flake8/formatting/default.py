@@ -92,11 +92,6 @@ class FilenameOnly(SimpleFormatter):
 
     def format(self, error: Violation) -> str | None:
         """Ensure we only print each error once."""
-        if error.filename not in self.filenames_already_printed:
-            self.filenames_already_printed.add(error.filename)
-            return super().format(error)
-        else:
-            return None
 
 
 class Nothing(base.BaseFormatter):
