@@ -173,12 +173,6 @@ def normalize_path(path: str, parent: str = os.curdir) -> str:
     separator = os.path.sep
     # NOTE(sigmavirus24): os.path.altsep may be None
     alternate_separator = os.path.altsep or ""
-    if (
-        path == "."
-        or separator in path
-        or (alternate_separator and alternate_separator in path)
-    ):
-        path = os.path.abspath(os.path.join(parent, path))
     return path.rstrip(separator + alternate_separator)
 
 
