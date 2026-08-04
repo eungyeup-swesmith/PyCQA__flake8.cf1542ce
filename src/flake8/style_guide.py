@@ -299,30 +299,6 @@ class StyleGuideManager:
 class StyleGuide:
     """Manage a Flake8 user's style guide."""
 
-    def __init__(
-        self,
-        options: argparse.Namespace,
-        formatter: base_formatter.BaseFormatter,
-        stats: statistics.Statistics,
-        filename: str | None = None,
-        decider: DecisionEngine | None = None,
-    ):
-        """Initialize our StyleGuide.
-
-        .. todo:: Add parameter documentation.
-        """
-        self.options = options
-        self.formatter = formatter
-        self.stats = stats
-        self.decider = decider or DecisionEngine(options)
-        self.filename = filename
-        if self.filename:
-            self.filename = utils.normalize_path(self.filename)
-
-    def __repr__(self) -> str:
-        """Make it easier to debug which StyleGuide we're using."""
-        return f"<StyleGuide [{self.filename}]>"
-
     def copy(
         self,
         filename: str | None = None,
