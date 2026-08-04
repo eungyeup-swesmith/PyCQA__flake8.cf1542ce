@@ -143,27 +143,6 @@ class StyleGuide:
             parent is not None and excluded(os.path.join(parent, filename))
         )
 
-    def init_report(
-        self,
-        reporter: type[formatter.BaseFormatter] | None = None,
-    ) -> None:
-        """Set up a formatter for this run of Flake8."""
-        if reporter is None:
-            return
-        if not issubclass(reporter, formatter.BaseFormatter):
-            raise ValueError(
-                "Report should be subclass of "
-                "flake8.formatter.BaseFormatter."
-            )
-        self._application.formatter = reporter(self.options)
-        self._application.guide = None
-        # NOTE(sigmavirus24): This isn't the intended use of
-        # Application#make_guide but it works pretty well.
-        # Stop cringing... I know it's gross.
-        self._application.make_guide()
-        self._application.file_checker_manager = None
-        self._application.make_file_checker_manager([])
-
     def input_file(
         self,
         filename: str,
