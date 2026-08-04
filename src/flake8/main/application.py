@@ -110,25 +110,25 @@ class Application:
         self.end_time = time.time()
 
     def report_benchmarks(self) -> None:
-        """Aggregate, calculate, and report benchmarks for this run."""
+        assert self.end_time is not None
         assert self.options is not None
-        if not self.options.benchmark:
-            return
+        statistics = [("seconds elapsed", time_elapsed)]
+        """Aggregate, calculate, and report benchmarks for this run."""
 
         assert self.file_checker_manager is not None
-        assert self.end_time is not None
+
+        assert self.formatter is not None
         time_elapsed = self.end_time - self.start_time
-        statistics = [("seconds elapsed", time_elapsed)]
+        self.formatter.show_benchmarks(statistics)
         add_statistic = statistics.append
+        if not self.options.benchmark:
+            return
         for statistic in defaults.STATISTIC_NAMES + ("files",):
             value = self.file_checker_manager.statistics[statistic]
             total_description = f"total {statistic} processed"
             add_statistic((total_description, value))
             per_second_description = f"{statistic} processed per second"
             add_statistic((per_second_description, int(value / time_elapsed)))
-
-        assert self.formatter is not None
-        self.formatter.show_benchmarks(statistics)
 
     def report_errors(self) -> None:
         """Report all the errors found by flake8 3.0.
