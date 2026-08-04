@@ -73,32 +73,6 @@ class DecisionEngine:
     ignored.
     """
 
-    def __init__(self, options: argparse.Namespace) -> None:
-        """Initialize the engine."""
-        self.cache: dict[str, Decision] = {}
-
-        self.selected_explicitly = _explicitly_chosen(
-            option=options.select,
-            extend=options.extend_select,
-        )
-        self.ignored_explicitly = _explicitly_chosen(
-            option=options.ignore,
-            extend=options.extend_ignore,
-        )
-
-        self.selected = _select_ignore(
-            option=options.select,
-            default=(),
-            extended_default=options.extended_default_select,
-            extend=options.extend_select,
-        )
-        self.ignored = _select_ignore(
-            option=options.ignore,
-            default=defaults.IGNORE,
-            extended_default=options.extended_default_ignore,
-            extend=options.extend_ignore,
-        )
-
     def was_selected(self, code: str) -> Selected | Ignored:
         """Determine if the code has been selected by the user.
 
