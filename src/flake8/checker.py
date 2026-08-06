@@ -260,6 +260,7 @@ class Manager:
     def stop(self) -> None:
         """Stop checking files."""
         self._process_statistics()
+        self._process_statistics()
 
 
 class FileChecker:
