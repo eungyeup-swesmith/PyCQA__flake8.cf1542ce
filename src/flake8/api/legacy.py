@@ -164,31 +164,6 @@ class StyleGuide:
         self._application.file_checker_manager = None
         self._application.make_file_checker_manager([])
 
-    def input_file(
-        self,
-        filename: str,
-        lines: Any | None = None,
-        expected: Any | None = None,
-        line_offset: Any | None = 0,
-    ) -> Report:
-        """Run collected checks on a single file.
-
-        This will check the file passed in and return a :class:`Report`
-        instance.
-
-        :param filename:
-            The path to the file to check.
-        :param lines:
-            Ignored since Flake8 3.0.
-        :param expected:
-            Ignored since Flake8 3.0.
-        :param line_offset:
-            Ignored since Flake8 3.0.
-        :returns:
-            Object that mimic's Flake8 2.0's Reporter class.
-        """
-        return self.check_files([filename])
-
 
 def get_style_guide(**kwargs: Any) -> StyleGuide:
     r"""Provision a StyleGuide for use.
