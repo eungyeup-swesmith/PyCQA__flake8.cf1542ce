@@ -186,19 +186,6 @@ class Option:
             parts.append(f"{k}={v!r}")
         return f"Option({', '.join(parts)})"
 
-    def normalize(self, value: Any, *normalize_args: str) -> Any:
-        """Normalize the value based on the option configuration."""
-        if self.comma_separated_list and isinstance(value, str):
-            value = utils.parse_comma_separated_list(value)
-
-        if self.normalize_paths:
-            if isinstance(value, list):
-                value = utils.normalize_paths(value, *normalize_args)
-            else:
-                value = utils.normalize_path(value, *normalize_args)
-
-        return value
-
     def to_argparse(self) -> tuple[list[str], dict[str, Any]]:
         """Convert a Flake8 Option to argparse ``add_argument`` arguments."""
         return self.option_args, self.filtered_option_kwargs
