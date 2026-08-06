@@ -149,10 +149,6 @@ class FileProcessor:
         """Reset the blank_before attribute to zero."""
         self.blank_before = 0
 
-    def delete_first_token(self) -> None:
-        """Delete the first token in the list of tokens."""
-        del self.tokens[0]
-
     def visited_new_blank_line(self) -> None:
         """Note that we visited a new blank line."""
         self.blank_lines += 1
@@ -304,23 +300,6 @@ class FileProcessor:
                     max_line = -1
 
             return ret
-
-    def noqa_line_for(self, line_number: int) -> str | None:
-        """Retrieve the line which will be used to determine noqa."""
-        # NOTE(sigmavirus24): Some plugins choose to report errors for empty
-        # files on Line 1. In those cases, we shouldn't bother trying to
-        # retrieve a physical line (since none exist).
-        return self._noqa_line_mapping.get(line_number)
-
-    def next_line(self) -> str:
-        """Get the next line from the list."""
-        if self.line_number >= self.total_lines:
-            return ""
-        line = self.lines[self.line_number]
-        self.line_number += 1
-        if self.indent_char is None and line[:1] in defaults.WHITESPACE:
-            self.indent_char = line[0]
-        return line
 
     def read_lines(self) -> list[str]:
         """Read the lines for this file checker."""
