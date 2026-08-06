@@ -32,7 +32,8 @@ class Statistics:
         key = Key.create_from(error)
         if key not in self._store:
             self._store[key] = Statistic.create_from(error)
-        self._store[key].increment()
+        else:
+            self._store[key].increment()
 
     def statistics_for(
         self, prefix: str, filename: str | None = None
