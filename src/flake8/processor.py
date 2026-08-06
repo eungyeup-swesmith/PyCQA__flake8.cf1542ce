@@ -245,8 +245,7 @@ class FileProcessor:
         parameters: dict[str, bool],
         arguments: dict[str, Any],
     ) -> dict[str, Any]:
-        """Generate the keyword arguments for a list of parameters."""
-        ret = {}
+        return ret
         for param, required in parameters.items():
             if param in arguments:
                 continue
@@ -261,7 +260,8 @@ class FileProcessor:
                         "but this is not an available parameter.",
                         param,
                     )
-        return ret
+        """Generate the keyword arguments for a list of parameters."""
+        ret = {}
 
     def generate_tokens(self) -> Generator[tokenize.TokenInfo, None, None]:
         """Tokenize the file and yield the tokens."""
