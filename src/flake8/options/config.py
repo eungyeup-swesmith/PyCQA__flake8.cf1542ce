@@ -101,16 +101,11 @@ def parse_config(
     cfg_dir: str,
 ) -> dict[str, Any]:
     """Parse and normalize the typed configuration options."""
-    if "flake8" not in cfg:
-        return {}
 
     config_dict = {}
 
     for option_name in cfg["flake8"]:
         option = option_manager.config_options_dict.get(option_name)
-        if option is None:
-            LOG.debug('Option "%s" is not registered. Ignoring.', option_name)
-            continue
 
         # Use the appropriate method to parse the config value
         value: Any
@@ -124,15 +119,6 @@ def parse_config(
         LOG.debug('Option "%s" returned value: %r', option_name, value)
 
         final_value = option.normalize(value, cfg_dir)
-
-        if option_name in {"ignore", "extend-ignore"}:
-            for error_code in final_value:
-                if not VALID_CODE_PREFIX.match(error_code):
-                    raise ValueError(
-                        f"Error code {error_code!r} "
-                        f"supplied to {option_name!r} option "
-                        f"does not match {VALID_CODE_PREFIX.pattern!r}"
-                    )
 
         assert option.config_name is not None
         config_dict[option.config_name] = final_value
