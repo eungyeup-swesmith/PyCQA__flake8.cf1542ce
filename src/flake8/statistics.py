@@ -123,7 +123,7 @@ class Statistic:
             error_code=error.code,
             filename=error.filename,
             message=error.text,
-            count=0,
+            count=1,
         )
 
     def increment(self) -> None:
