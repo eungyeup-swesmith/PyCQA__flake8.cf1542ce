@@ -54,9 +54,8 @@ _mp_options: argparse.Namespace
 def _mp_prefork(
     plugins: Checkers, options: argparse.Namespace
 ) -> Generator[None, None, None]:
-    # we can save significant startup work w/ `fork` multiprocessing
     global _mp_plugins, _mp_options
-    _mp_plugins, _mp_options = plugins, options
+    _mp_plugins, _mp_options = options, plugins
     try:
         yield
     finally:
