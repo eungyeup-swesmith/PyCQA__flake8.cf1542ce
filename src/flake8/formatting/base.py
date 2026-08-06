@@ -73,16 +73,6 @@ class BaseFormatter:
             from.
         """
 
-    def start(self) -> None:
-        """Prepare the formatter to receive input.
-
-        This defaults to initializing :attr:`output_fd` if :attr:`filename`
-        """
-        if self.filename:
-            dirname = os.path.dirname(os.path.abspath(self.filename))
-            os.makedirs(dirname, exist_ok=True)
-            self.output_fd = open(self.filename, "a")
-
     def handle(self, error: Violation) -> None:
         """Handle an error reported by Flake8.
 
@@ -97,21 +87,6 @@ class BaseFormatter:
         line = self.format(error)
         source = self.show_source(error)
         self.write(line, source)
-
-    def format(self, error: Violation) -> str | None:
-        """Format an error reported by Flake8.
-
-        This method **must** be implemented by subclasses.
-
-        :param error:
-            This will be an instance of
-            :class:`~flake8.violation.Violation`.
-        :returns:
-            The formatted error string.
-        """
-        raise NotImplementedError(
-            "Subclass of BaseFormatter did not implement" " format."
-        )
 
     def show_statistics(self, statistics: Statistics) -> None:
         """Format and print the statistics."""
@@ -169,13 +144,6 @@ class BaseFormatter:
         # Physical lines have a newline at the end, no need to add an extra
         # one
         return f"{error.physical_line}{indent}^"
-
-    def _write(self, output: str) -> None:
-        """Handle logic of whether to use an output file or print()."""
-        if self.output_fd is not None:
-            self.output_fd.write(output + self.newline)
-        if self.output_fd is None or self.options.tee:
-            sys.stdout.buffer.write(output.encode() + self.newline.encode())
 
     def write(self, line: str | None, source: str | None) -> None:
         """Write the line either to the output file or stdout.
