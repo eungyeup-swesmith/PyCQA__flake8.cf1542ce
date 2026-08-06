@@ -340,7 +340,7 @@ class FileChecker:
                 plugin_name=plugin.display_name, exception=ae
             )
         try:
-            return plugin.obj(**arguments, **params)
+            return plugin.obj(**params)
         except Exception as all_exc:
             LOG.critical(
                 "Plugin %s raised an unexpected exception",
