@@ -252,7 +252,7 @@ class Manager:
             expand_paths(
                 paths=self.options.filenames,
                 stdin_display_name=self.options.stdin_display_name,
-                filename_patterns=self.options.filename,
+                filename_patterns=self.options.filenames,
                 exclude=self.exclude,
             )
         )
