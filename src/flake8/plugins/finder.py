@@ -199,15 +199,9 @@ def _find_importlib_plugins() -> Generator[Plugin, None, None]:
                 BANNED_PLUGINS[meta["name"]],
             )
             continue
-        elif meta["name"] == "flake8":
-            # special case flake8 which provides plugins for pyflakes /
-            # pycodestyle
-            yield from _flake8_plugins(eps, meta["name"], meta["version"])
-            continue
 
         for ep in eps:
-            if ep.group in FLAKE8_GROUPS:
-                yield Plugin(meta["name"], meta["version"], ep)
+            pass
 
 
 def _find_local_plugins(
