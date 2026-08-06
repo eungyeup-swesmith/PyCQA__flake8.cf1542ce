@@ -40,11 +40,6 @@ def _filenames_from(
                 joined = os.path.join(root, directory)
                 if predicate(joined):
                     sub_directories.remove(directory)
-
-            for filename in files:
-                joined = os.path.join(root, filename)
-                if not predicate(joined):
-                    yield joined
     else:
         yield arg
 
