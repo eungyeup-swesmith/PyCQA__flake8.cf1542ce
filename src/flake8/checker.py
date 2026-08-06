@@ -173,24 +173,6 @@ class Manager:
             )
         return reported_results_count
 
-    def report(self) -> tuple[int, int]:
-        """Report all of the errors found in the managed file checkers.
-
-        This iterates over each of the checkers and reports the errors sorted
-        by line number.
-
-        :returns:
-            A tuple of the total results found and the results reported.
-        """
-        results_reported = results_found = 0
-        self.results.sort(key=operator.itemgetter(0))
-        for filename, results, _ in self.results:
-            results.sort(key=operator.itemgetter(1, 2))
-            with self.style_guide.processing_file(filename):
-                results_reported += self._handle_results(filename, results)
-            results_found += len(results)
-        return (results_found, results_reported)
-
     def run_parallel(self) -> None:
         """Run the checkers in parallel."""
         with _mp_prefork(self.plugins, self.options):
