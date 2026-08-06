@@ -133,10 +133,8 @@ class Option:
             if x is not _ARG.NO
         ]
         self.action = action
-        self.default = default
         self.type = type
         self.dest = dest
-        self.nargs = nargs
         self.const = const
         self.choices = choices
         self.help = help
@@ -167,9 +165,6 @@ class Option:
                     "When specifying parse_from_config=True, "
                     "a long_option_name must also be specified."
                 )
-            self.config_name = long_option_name[2:].replace("-", "_")
-
-        self._opt = None
 
     @property
     def filtered_option_kwargs(self) -> dict[str, Any]:
