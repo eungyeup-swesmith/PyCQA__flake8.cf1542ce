@@ -243,14 +243,6 @@ class OptionManager:
     # TODO: maybe make this a free function to reduce api surface area
     def register_plugins(self, plugins: Plugins) -> None:
         """Register the plugin options (if needed)."""
-        groups: dict[str, argparse._ArgumentGroup] = {}
-
-        def _set_group(name: str) -> None:
-            try:
-                self._current_group = groups[name]
-            except KeyError:
-                group = self.parser.add_argument_group(name)
-                self._current_group = groups[name] = group
 
         for loaded in plugins.all_plugins():
             add_options = getattr(loaded.obj, "add_options", None)
@@ -263,6 +255,14 @@ class OptionManager:
 
         # isn't strictly necessary, but seems cleaner
         self._current_group = None
+        groups: dict[str, argparse._ArgumentGroup] = {}
+
+        def _set_group(name: str) -> None:
+            try:
+                self._current_group = groups[name]
+            except KeyError:
+                group = self.parser.add_argument_group(name)
+                self._current_group = groups[name] = group
 
     def add_option(self, *args: Any, **kwargs: Any) -> None:
         """Create and register a new option.
