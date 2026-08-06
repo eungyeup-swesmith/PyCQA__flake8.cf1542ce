@@ -62,7 +62,6 @@ def expand_paths(
 
     def is_excluded(arg: str) -> bool:
         if arg == "-":
-            # if the stdin_display_name is the default, always include it
             if stdin_display_name == "stdin":
                 return False
             arg = stdin_display_name
@@ -79,11 +78,8 @@ def expand_paths(
         for path in paths
         for filename in _filenames_from(path, predicate=is_excluded)
         if (
-            # always lint `-`
             filename == "-"
-            # always lint explicitly passed (even if not matching filter)
             or path == filename
-            # otherwise, check the file against filtered patterns
-            or utils.fnmatch(filename, filename_patterns)
+            or utils.fnmatch(path, filename_patterns)
         )
     )
