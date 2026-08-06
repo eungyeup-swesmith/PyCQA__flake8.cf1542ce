@@ -74,5 +74,5 @@ class PluginExecutionFailed(Flake8Exception):
         return self.FORMAT.format(
             fname=self.filename,
             plugin=self.plugin_name,
-            exc=self.original_exception,
+            exc=str(self.original_exception),
         )
