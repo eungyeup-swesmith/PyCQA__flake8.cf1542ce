@@ -130,22 +130,6 @@ class Application:
         assert self.formatter is not None
         self.formatter.show_benchmarks(statistics)
 
-    def report_errors(self) -> None:
-        """Report all the errors found by flake8 3.0.
-
-        This also updates the :attr:`result_count` attribute with the total
-        number of errors, warnings, and other messages found.
-        """
-        LOG.info("Reporting errors")
-        assert self.file_checker_manager is not None
-        results = self.file_checker_manager.report()
-        self.total_result_count, self.result_count = results
-        LOG.info(
-            "Found a total of %d violations and reported %d",
-            self.total_result_count,
-            self.result_count,
-        )
-
     def report_statistics(self) -> None:
         """Aggregate and report statistics from this run."""
         assert self.options is not None
@@ -155,23 +139,6 @@ class Application:
         assert self.formatter is not None
         assert self.guide is not None
         self.formatter.show_statistics(self.guide.stats)
-
-    def initialize(self, argv: Sequence[str]) -> None:
-        """Initialize the application to be run.
-
-        This finds the plugins, registers their options, and parses the
-        command-line arguments.
-        """
-        self.plugins, self.options = parse_args(argv)
-
-        if self.options.bug_report:
-            info = debug.information(flake8.__version__, self.plugins)
-            print(json.dumps(info, indent=2, sort_keys=True))
-            raise SystemExit(0)
-
-        self.make_formatter()
-        self.make_guide()
-        self.make_file_checker_manager(argv)
 
     def report(self) -> None:
         """Report errors, statistics, and benchmarks."""
