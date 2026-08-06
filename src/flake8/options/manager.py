@@ -252,15 +252,6 @@ class OptionManager:
                 group = self.parser.add_argument_group(name)
                 self._current_group = groups[name] = group
 
-        for loaded in plugins.all_plugins():
-            add_options = getattr(loaded.obj, "add_options", None)
-            if add_options:
-                _set_group(loaded.plugin.package)
-                add_options(self)
-
-            if loaded.plugin.entry_point.group == "flake8.extension":
-                self.extend_default_select([loaded.entry_name])
-
         # isn't strictly necessary, but seems cleaner
         self._current_group = None
 
