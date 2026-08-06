@@ -90,12 +90,6 @@ class JobsArgument:
         self.n_jobs = -1
         if arg == "auto":
             self.is_auto = True
-        elif arg.isdigit():
-            self.n_jobs = int(arg)
-        else:
-            raise argparse.ArgumentTypeError(
-                f"{arg!r} must be 'auto' or an integer.",
-            )
 
     def __repr__(self) -> str:
         """Representation for debugging."""
