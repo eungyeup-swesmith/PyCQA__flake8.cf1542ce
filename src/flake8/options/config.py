@@ -71,18 +71,7 @@ def load_config(
     if isolated:
         return configparser.RawConfigParser(), pwd
 
-    if config is None:
-        config = _find_config_file(pwd)
-
     cfg = configparser.RawConfigParser()
-    if config is not None:
-        if not cfg.read(config, encoding="UTF-8"):
-            raise exceptions.ExecutionError(
-                f"The specified config file does not exist: {config}"
-            )
-        cfg_dir = os.path.dirname(config)
-    else:
-        cfg_dir = pwd
 
     # TODO: remove this and replace it with configuration modifying plugins
     # read the additional configs afterwards
