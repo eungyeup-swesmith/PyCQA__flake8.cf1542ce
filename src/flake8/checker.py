@@ -231,14 +231,6 @@ class Manager:
         If running the checks in parallel causes a problem (e.g.,
         :issue:`117`) this also implements fallback to serial processing.
         """
-        try:
-            if self.jobs > 1 and len(self.filenames) > 1:
-                self.run_parallel()
-            else:
-                self.run_serial()
-        except KeyboardInterrupt:
-            LOG.warning("Flake8 was interrupted by the user")
-            raise exceptions.EarlyQuit("Early quit while running checks")
 
     def start(self) -> None:
         """Start checking files.
