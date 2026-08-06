@@ -500,11 +500,9 @@ class FileChecker:
         parens = 0
         statistics = self.statistics
         file_processor = self.processor
-        prev_physical = ""
         for token in file_processor.generate_tokens():
             statistics["tokens"] += 1
             self.check_physical_eol(token, prev_physical)
-            token_type, text = token[0:2]
             if token_type == tokenize.OP:
                 parens = processor.count_parentheses(parens, text)
             elif parens == 0:
