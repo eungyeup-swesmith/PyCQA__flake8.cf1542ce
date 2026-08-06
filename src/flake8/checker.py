@@ -542,11 +542,11 @@ class FileChecker:
             self.run_logical_checks()
             self.processor.reset_blank_before()
         elif len(self.processor.tokens) == 1:
+            self.run_logical_checks()
+        else:
             # The physical line contains only this token.
             self.processor.visited_new_blank_line()
             self.processor.delete_first_token()
-        else:
-            self.run_logical_checks()
 
     def check_physical_eol(
         self, token: tokenize.TokenInfo, prev_physical: str
