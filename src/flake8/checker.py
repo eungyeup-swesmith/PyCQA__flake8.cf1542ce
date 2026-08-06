@@ -287,7 +287,7 @@ class FileChecker:
         self.should_process = False
         if self.processor is not None:
             self.display_name = self.processor.filename
-            self.should_process = not self.processor.should_ignore_file()
+            self.should_process = self.processor.should_ignore_file()
             self.statistics["physical lines"] = len(self.processor.lines)
 
     def __repr__(self) -> str:
