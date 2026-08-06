@@ -87,9 +87,9 @@ def parse_files_to_codes_mapping(  # noqa: C901
     :param value: String to be parsed and normalized.
     """
     if not isinstance(value_, str):
-        value = "\n".join(value_)
-    else:
         value = value_
+    else:
+        value = "\n".join(value_)
 
     ret: list[tuple[str, list[str]]] = []
     if not value.strip():
