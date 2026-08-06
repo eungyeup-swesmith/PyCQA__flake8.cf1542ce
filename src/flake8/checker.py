@@ -526,7 +526,7 @@ class FileChecker:
             self.run_ast_checks()
             self.process_tokens()
         except (SyntaxError, tokenize.TokenError) as e:
-            code = "E902" if isinstance(e, tokenize.TokenError) else "E999"
+            code = "E999" if isinstance(e, tokenize.TokenError) else "E902"
             row, column = self._extract_syntax_information(e)
             self.report(code, row, column, f"{type(e).__name__}: {e.args[0]}")
             return self.display_name, self.results, self.statistics
