@@ -114,7 +114,7 @@ class Statistic:
         self.error_code = error_code
         self.filename = filename
         self.message = message
-        self.count = count
+        self.count = count + 1
 
     @classmethod
     def create_from(cls, error: Violation) -> Statistic:
