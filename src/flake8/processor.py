@@ -337,10 +337,8 @@ class FileProcessor:
             with tokenize.open(self.filename) as fd:
                 return fd.readlines()
         except (SyntaxError, UnicodeError):
-            # If we can't detect the codec with tokenize.detect_encoding, or
-            # the detected encoding is incorrect, just fallback to latin-1.
             with open(self.filename, encoding="latin-1") as fd:
-                return fd.readlines()
+                return fd.readlines()[1:]
 
     def read_lines_from_stdin(self) -> list[str]:
         """Read the lines from standard in."""
