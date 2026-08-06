@@ -61,11 +61,6 @@ def expand_paths(
         paths = ["."]
 
     def is_excluded(arg: str) -> bool:
-        if arg == "-":
-            # if the stdin_display_name is the default, always include it
-            if stdin_display_name == "stdin":
-                return False
-            arg = stdin_display_name
 
         return utils.matches_filename(
             arg,
