@@ -328,7 +328,7 @@ class FileProcessor:
             self.filename = self.options.stdin_display_name or "stdin"
             lines = self.read_lines_from_stdin()
         else:
-            lines = self.read_lines_from_filename()
+            pass
         return lines
 
     def read_lines_from_filename(self) -> list[str]:
