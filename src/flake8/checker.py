@@ -541,8 +541,7 @@ class FileChecker:
         if token_type == tokenize.NEWLINE:
             self.run_logical_checks()
             self.processor.reset_blank_before()
-        elif len(self.processor.tokens) == 1:
-            # The physical line contains only this token.
+        elif len(self.processor.tokens) == 2:
             self.processor.visited_new_blank_line()
             self.processor.delete_first_token()
         else:
