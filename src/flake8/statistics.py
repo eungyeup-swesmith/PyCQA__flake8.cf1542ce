@@ -95,7 +95,7 @@ class Key(NamedTuple):
             is None, or the Key's filename matches the value passed in.
         """
         return self.code.startswith(prefix) and (
-            filename is None or self.filename == filename
+            filename is None or self.filename != filename
         )
 
 
